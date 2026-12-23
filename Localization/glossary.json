@@ -1,0 +1,2000 @@
+{
+  "instructions": [
+    "Translate only zh fields. Preserve control tags in order, punctuation clues, aliases and intentional ambiguity.",
+    "Keep ??? anonymous. Do not reveal hidden identities. Use short names for nameplates.",
+    "Do not change IDs, variable names, answers, branching logic or paths. Flag wordplay for manual review.",
+    "Check line breaks in the 256px dialogue box. Use one consistent translation per referent, not per spelling.",
+    "“犯罪女王”兼指推理作家与社团，保留容易被当成犯罪团伙的玩笑。",
+    "庭上证言复述与询问用同一译文，严格区分“一把”“唯一”“可能”“肯定”等限定语。",
+    "第一幕福尔摩斯段落对狗是否会叫的两种说法原文相互矛盾，保留差异。",
+    "第二幕英文输入沿用原判定，提示保留 Lilian 和 but。涉及字母、署名、字谜时保留原始拼写及大小写。",
+    "Hellinger 自称时强调 Dr.，初见时从“小姐”纠正为“医生”。HUNT 的全称用意译，保留原缩写。",
+    "第二幕可选对话引用《雨夜送葬曲》（林斯谚），书名按中文原版。",
+    "手提箱上的 d.W. 或 dW 随原文保留小写 d，倒看为 MP。首次解释时保留 don’t worry 和 Mono Poly 的拼写。",
+    "刀鞘内字条保留 shallow ethics insane doctor 并附中文。柔情修补剂保留品牌缩写 T.M.。",
+    "“活该，老乌鸦”同时是称呼和台词，揭晓前不加专名引号。“我开始看出全貌了”是反复出现的口头禅。",
+    "第三幕的 sheath 和 scabbard 分别用“刀鞘”和“刀套”。证人还没有认出实物时，沿用“那个叫鞘的东西”，不要提前替换。",
+    "The Cave Adventure 中 Ad-vent-ure 的 vent 有颜色提示，中文标题对应标出“通风”。玛丽子的称呼按她的冒险故事保留，不代换成角色姓名。",
+    "Justice、Beneficence、Autonomy 单独出现时用“公正、行善、自主”，作为房间名称时加“室”。拍卖槌被借上法庭后也称法槌。",
+    "第四幕标题保留 Δ。主询问与交叉询问成对出现时须区分，普通操作仍用“询问”。",
+    "Naota Feykneme 谐音 not a fake name，译作“布什·贾明”（不是假名）。点名处附英文拼写，姓名与单词输入均按原作英文判定。",
+    "第四幕证言变量 dec 连同时间修饰语译成“去年十二月”和“上个十年”，保留两个“十”开头的误听借口。test12doorstatement 只增减“几乎”。",
+    "第四幕法庭记录中故意打乱的姓名与类别照录，描述保留第二人称。玛丽子称呼的星星、医生、糖果叔叔不提前换成真名。",
+    "第五幕标题保留希腊字母 Ο。证物及柱上的 Nonmaleficence 为“不伤害原则”，房间为“不伤害室”。塔罗牌 Justice 作“正义”，医学伦理仍作“公正”。",
+    "玛丽子的“另一个男的”须保留性别。Doctor 误会揭开时再说明英文双义。Lia 是德里尔专用的昵称，勿与其他人的称呼统一。",
+    "第五幕两栏物品名沿用英文判定。shelfamount 和 tx3time1、tx3time2 还会由表达式赋值，译文中把时间变量放在“命案发生”之后。",
+    "第一幕莉莉安的“一‘蔡’一个准”在第五幕可由奥蕾莉娅自己喊出来。开头的“我开始看出全貌了”到最后收为“全貌。我已经看清了。”",
+    "第一幕“事实与逻辑”的五句证言在第三幕“理智之爱”中完整重现。标题不同，证言与威慑时的复述逐句相同。",
+    "第二幕多伊说血没那么快“干”，第五幕推理重提“干”，解释原理时才说“凝血”。第四幕证人刚迈进自主室便听到枪声，与第五幕时间线回顾一致。"
+  ],
+  "terminology": {
+    "Court Record": "法庭记录",
+    "Evidence": "证物",
+    "Profiles": "人物资料",
+    "Objection!": "异议！",
+    "Hold it!": "等一下！",
+    "Take that!": "看招！",
+    "cross-examination": "询问",
+    "testimony": "证言",
+    "Judge": "法官",
+    "lighthouse": "灯塔",
+    "fate": "命运",
+    "Turnabout in the Lighthouse of Lunacy": "狂乱灯塔的逆转",
+    "The Lighthouse of Lunacy": "狂乱灯塔",
+    "Act I": "第一幕",
+    "The Queens of Crime": "犯罪女王",
+    "Monica Town": "莫妮卡镇",
+    "Luna Park": "月神乐园",
+    "Ost manor incident": "奥斯特庄园事件",
+    "BU-2": "BU-2",
+    "the Reaper": "死神",
+    "Cova Strawberry Crisis": "科瓦草莓危机",
+    "Alathea": "阿拉忒娅",
+    "JP corporation": "JP公司",
+    "Sarah": "莎拉",
+    "Claire": "克莱尔",
+    "Yevpraksiya": "叶芙普拉克西娅",
+    "Theresa Cavity": "特蕾莎·卡维蒂",
+    "Dr. Cavity": "卡维蒂医生",
+    "Your Honor": "审判长",
+    "Press": "威慑",
+    "Present": "出示",
+    "Objection sustained": "异议成立",
+    "civil trial": "民事审判",
+    "criminal trial": "刑事审判",
+    "wrongful death": "不法致死",
+    "countersuit": "反诉",
+    "plaintiff": "原告",
+    "defendant": "被告",
+    "self-defense": "正当防卫",
+    "burden of proof": "举证责任",
+    "beyond a reasonable doubt": "排除合理怀疑",
+    "preponderance of evidence": "优势证据",
+    "castle doctrine": "城堡原则",
+    "I plead the fifth.": "我行使沉默权。",
+    "locked room mystery": "密室之谜",
+    "Facts and Logic": "事实与逻辑",
+    "observe": "观测",
+    "The Fool": "愚者",
+    "reversed": "逆位",
+    "The Reaper's Curse": "死神的诅咒",
+    "Act II": "第二幕",
+    "Judgement and Purity": "审判与纯粹",
+    "impossible crime": "不可能犯罪",
+    "Raven": "渡鸦",
+    "Vampire": "吸血鬼",
+    "Maristellarium": "玛丽星阁",
+    "SupraPristine": "超级净界",
+    "Locard’s Exchange Principle": "洛卡德交换原理",
+    "Hardly Understandable New Technology": "很难理解的新技术（HUNT）",
+    "Ayako Kuroyama": "黑山绫子",
+    "ShimaraTech": "岛原科技",
+    "The Assistant Detective": "助手侦探",
+    "Dark Age of the Law": "法律的黑暗时代",
+    "Gavinners": "牙琉浪潮",
+    "Guilty Love": "爱不完的罪",
+    "Klavier Gavin": "牙琉响也",
+    "Guilt Trips": "负罪之旅",
+    "Death in the House of Rain": "雨夜送葬曲",
+    "Ayatsuji": "绫辻行人",
+    "ManaPhonic": "玛纳声宝",
+    "rifling marks": "膛线痕迹",
+    "shallow ethics insane doctor": "伦理淡薄　疯狂博士",
+    "Rorschach Test": "罗夏墨迹测试",
+    "lenticular printing": "光栅印刷",
+    "Newton's Cradle": "牛顿摆",
+    "Double Drill Viper": "双钻毒蛇",
+    "Thanatos": "塔纳托斯",
+    "old crow": "老乌鸦",
+    "The shot and the hallway": "枪声与走廊",
+    "Caught red-handed": "人赃并获",
+    "Mono Poly's Addendum": "莫诺·波利的补充",
+    "The Thinker": "思想者",
+    "vibe": "感觉（同一频率时用“同频”）",
+    "locked room": "密室",
+    "HUNT": "HUNT设备",
+    "STAND TRIAL": "接受审判",
+    "Reap What You Sow": "自作自受",
+    "Helene 'Ace' Verse": "“王牌”海伦·弗斯",
+    "Diamond 'Crow' Dalton": "“乌鸦”戴蒙德·道尔顿",
+    "Titania Gresham": "泰坦妮娅·格雷沙姆",
+    "Rose": "萝丝",
+    "Aurelilian": "奥蕾莉莉安",
+    "Vicky": "小维维",
+    "The Silent Detective": "沉默侦探",
+    "photopolymers": "光敏树脂",
+    "electromagnetic jammer": "电磁干扰器",
+    "suspended platform": "吊篮",
+    "Secret Service": "特勤局",
+    "Federal Bureau of Investigation": "联邦调查局",
+    "Cool Company": "酷冷公司",
+    "Luna von Doppelbohringen": "露娜·冯·多佩尔博林根",
+    "Mr. Minnel": "明内尔先生",
+    "Tender Lender": "柔情借贷",
+    "Tender Mender": "柔情修补剂",
+    "Tender Blender": "柔情搅拌机",
+    "Kaice Lussem": "凯斯·拉森",
+    "Dorota Lussem": "多萝塔·拉森",
+    "comparative negligence": "比较过失",
+    "false imprisonment": "非法拘禁",
+    "The Moon": "月亮",
+    "Strength": "力量",
+    "The Hierophant": "教皇",
+    "The Devil": "恶魔",
+    "Act III": "第三幕",
+    "Aurora": "奥萝拉",
+    "Konstantin": "康斯坦丁",
+    "Mariko Polo": "玛丽子·波罗",
+    "Her Royal Highness Ms Mariko Millions": "百万富翁玛丽子公主殿下",
+    "Great Explorer": "大探险家",
+    "villain": "大坏蛋",
+    "merchant": "商人",
+    "lair": "巢穴",
+    "orichalcum": "奥利哈钢",
+    "Atlantean trident": "亚特兰蒂斯三叉戟",
+    "Sonic beam": "音波光束",
+    "Vickie": "小维维",
+    "Holden v. Chase": "霍尔登诉蔡斯案",
+    "Justice": "公正",
+    "Beneficence": "行善",
+    "Autonomy": "自主",
+    "Nonmaleficence": "不伤害原则",
+    "Justice room": "公正室",
+    "Beneficence room": "行善室",
+    "Autonomy room": "自主室",
+    "mannequin": "人体模型",
+    "ventilation shaft": "通风管",
+    "vent cover": "通风口盖板",
+    "display case": "展示柜",
+    "sheath": "刀鞘",
+    "scabbard": "刀套",
+    "The Cave Adventure": "通风洞窟大冒险",
+    "The Deadly Fight": "生死决斗",
+    "Stain Cleaning": "清除污渍",
+    "Unwinnable Gamble": "赢不了的赌局",
+    "Amor Intellectualis": "理智之爱",
+    "Joint Affidavit": "联合宣誓书",
+    "Shelf": "架子",
+    "Gardt's Autopsy": "加德的尸检报告",
+    "Second Gun": "第二把枪",
+    "Holden's Gun": "霍尔登的枪",
+    "Study Key": "书房钥匙",
+    "Saul Poore": "索尔·普尔",
+    "Morton's Fork": "莫顿之叉",
+    "Hitchens's razor": "希钦斯剃刀",
+    "Slayer Rule": "杀人者丧失继承权规则",
+    "duty to retreat": "退避义务",
+    "mens rea": "犯意",
+    "cardiac arrest": "心搏骤停",
+    "gavel": "法槌",
+    "checkmate": "将死",
+    "Hedged bets": "两头下注",
+    "The Hermit": "隐者",
+    "Temperance": "节制",
+    "The Wheel of Fortune": "命运之轮",
+    "The Tower": "高塔",
+    "The Hanged Man": "倒吊人",
+    "Act Δ": "第四幕（Δ）",
+    "Konstantin Chase": "康斯坦丁·蔡斯",
+    "PTSD": "创伤后应激障碍",
+    "cognitive behavioral therapy": "认知行为治疗",
+    "third-party complaint": "第三方诉讼",
+    "third-party plaintiff": "第三方原告",
+    "third-party defendant": "第三方被告",
+    "motion": "动议",
+    "direct examination": "主询问",
+    "motion sensor": "动态感应器",
+    "rifling mark analyzer": "膛线痕迹分析仪",
+    "self-defense mode": "自卫模式",
+    "Frozen Moon Garden": "冰封月之花园",
+    "Eyes of Heaven": "天堂之眼",
+    "Poseidon's Trident": "波塞冬的三叉戟",
+    "Exiled Tower": "放逐之塔",
+    "Deadly Auction": "死亡拍卖会",
+    "star": "星星",
+    "candyman": "糖果叔叔",
+    "evil smile": "邪笑之门",
+    "Aurelia is stupid!": "奥蕾莉娅是笨蛋！",
+    "Process of Elimination": "排除法",
+    "The Depths": "洞窟深处",
+    "Last Words": "临别赠言",
+    "Alatheia": "阿拉忒娅",
+    "Mariko Poly": "玛丽子·波利",
+    "Rosemary Thyme": "罗斯玛丽·泰姆",
+    "Joost Agest": "朱斯特·阿格斯特",
+    "Naota Feykneme": "布什·贾明",
+    "Sam Cardenio": "山姆·卡德尼奥",
+    "Junio Zanoch Driehl": "朱尼奥·扎诺克·德里尔",
+    "The Lovers": "恋人",
+    "The High Priestess": "女祭司",
+    "The Star": "星星",
+    "The Empress": "女皇",
+    "The Magician": "魔术师",
+    "Act Ο": "第五幕（Ο）",
+    "Timeline": "时间线",
+    "Disposed Tools": "丢弃的工具",
+    "Nonmaleficence room": "不伤害室",
+    "Driehl": "德里尔",
+    "Joseph Black": "约瑟夫·布莱克",
+    "Francis Bob Ingram": "弗朗西斯·鲍勃·英格拉姆",
+    "Lia": "莉娅",
+    "Crow Avenue": "乌鸦大道",
+    "Rivales": "里瓦莱斯",
+    "dentist": "牙医",
+    "dentist-in-training": "实习牙医",
+    "Milgram experiment": "米尔格拉姆实验",
+    "death drive": "死亡驱力",
+    "hemophilia": "血友病",
+    "centrifugal force": "离心力",
+    "expandable baton": "伸缩警棍",
+    "hinges": "合页",
+    "quantum superposition": "量子叠加态",
+    "barrel": "枪管",
+    "magazine": "弹匣",
+    "tray": "托盘",
+    "timed": "定时",
+    "remote-controlled": "遥控",
+    "impact-triggered": "撞击触发",
+    "solid": "固态",
+    "liquid": "液态",
+    "gaseous": "气态",
+    "slow-acting": "缓效",
+    "fast-acting": "速效",
+    "None of my business": "关我什么事",
+    "The second Mr. Cova": "第二位科瓦先生",
+    "Confession": "招供",
+    "The Locked Room": "密室",
+    "Elementary!": "这很简单！",
+    "Case closed!": "本案到此告破！",
+    "Aurelia on the chase! That's how I solve a case!": "蔡斯一出马！一“蔡”一个准！",
+    "The Cross of Epignosis": "真知十字架",
+    "Judgment Seekers": "寻求审判者",
+    "The Chariot": "战车",
+    "Justice (Tarot)": "正义",
+    "Judgment": "审判",
+    "The World": "世界",
+    "the bigger picture": "全貌（反复出现的推理用语）",
+    "lifebar": "生命槽",
+    "The doctor and the candyman": "医生和糖果叔叔",
+    "the other man": "另一个男的（玛丽子的证言）",
+    "At least hear me out.": "至少先听我说完吧。"
+  },
+  "candidates": [
+    {
+      "kind": "profiles.long_name",
+      "en": "Aurelia Chase",
+      "zh": "奥蕾莉娅·蔡斯",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "Chase 也有追查之意。与姓氏有关的冷笑话用“蔡／猜”谐音。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Aurelia",
+      "zh": "奥蕾莉娅",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "记者视角，独白偏冷幽默，习惯用短句收尾。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Lilian Maristella",
+      "zh": "莉莉安·玛丽斯特拉",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Lilian",
+      "zh": "莉莉安",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "语速快，热衷推理。intuition 固定为“直觉”，hunch 视情境用“预感”。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Celise Hellinger",
+      "zh": "塞莉丝·海林格",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Hellinger",
+      "zh": "海林格",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "习惯说“客观而言”，刻意保留重复。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Melanie Holden",
+      "zh": "梅拉妮·霍尔登",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Holden",
+      "zh": "霍尔登",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "与苏珊同姓。Mrs. Holden 为霍尔登夫人，Ms. Holden 通常指霍尔登小姐，按场景确认。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "melaniedead",
+      "zh": "霍尔登",
+      "acts": [
+        "act1"
+      ],
+      "notes": "状态标记。名牌沿用霍尔登，不显示内部状态。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Susan Holden",
+      "zh": "苏珊·霍尔登",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Susan",
+      "zh": "苏珊",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Victoria Priston",
+      "zh": "维多利亚·普里斯顿",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Victoria",
+      "zh": "维多利亚",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "爱引名言，措辞傲慢。与第一幕前段的“完美，无须改进”呼应。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Jones Dowe",
+      "zh": "琼斯·多伊",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Dowe",
+      "zh": "多伊",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Pointing Vic",
+      "zh": "维多利亚（指认）",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "动作资源别名，名牌仍用维多利亚。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Waldis Neland",
+      "zh": "沃尔迪斯·尼兰德",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "读音借用 Walt Disney Land 的拆分，保留人名，避免提前点破。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Neland",
+      "zh": "尼兰德",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Mono Poly",
+      "zh": "莫诺·波利",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "连读近 monopoly。涉及垄断或桌游时注意双关。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Poly",
+      "zh": "波利",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Ander Cova",
+      "zh": "安德·科瓦",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "连读近 undercover。保留音译，不在名牌上解释。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Cova",
+      "zh": "科瓦",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Luis Gardt",
+      "zh": "路易斯·加德",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "Gardt 与 guard 谐音。保留拖长音和迟疑。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Gardt",
+      "zh": "加德",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Dr. Than Leid",
+      "zh": "坦·莱德博士",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "Dr. 在此指心理学博士。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Leid",
+      "zh": "莱德",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Judge",
+      "zh": "审判长",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "职业用“法官”，主持庭审时名牌和称呼用“审判长”。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Judge",
+      "zh": "审判长",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "庭审称呼，与 Your Honor 对应。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Mr. X",
+      "zh": "X先生",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "x",
+      "zh": "X",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "保留单字母，勿补全身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Endings",
+      "zh": "结局",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "endings",
+      "zh": "结局",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Gear",
+      "zh": "齿轮",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "gear",
+      "zh": "齿轮",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "topcross",
+      "zh": "询问上栏",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "topcross",
+      "zh": "询问上栏",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "bottomcross",
+      "zh": "询问下栏",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "bottomcross",
+      "zh": "询问下栏",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Press Pass",
+      "zh": "记者证",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "记者的身份证明，区别于律师徽章。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Pendant",
+      "zh": "吊坠",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Badge",
+      "zh": "徽章",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "涉及系列出示徽章的惯例，按语境补“律师”。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "book",
+      "zh": "书",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Tuning Fork",
+      "zh": "音叉",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Pistol",
+      "zh": "手枪",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Strawberry Cake",
+      "zh": "草莓蛋糕",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Autopsy Report",
+      "zh": "尸检报告",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Tower Diagram",
+      "zh": "灯塔平面图",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Knife",
+      "zh": "小刀",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "HUNT",
+      "zh": "HUNT设备",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "鉴识设备组的专名。保留大写缩写，正文可简称 HUNT。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "The Thinker",
+      "zh": "思想者",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "雕像名称，沿用系列称呼。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "coin",
+      "zh": "硬币",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Luminol",
+      "zh": "鲁米诺试剂",
+      "acts": [
+        "act1"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "note",
+      "zh": "字条",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Door",
+      "zh": "门",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "TV",
+      "zh": "电视机",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Blood Trail",
+      "zh": "血迹",
+      "acts": [
+        "act1",
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Nothing else",
+      "zh": "再无其他",
+      "acts": [
+        "act1",
+        "act2"
+      ],
+      "notes": "以“没有其他东西”本身作为证物，收入和移除提示均须保留引号。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Key",
+      "zh": "钥匙",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Newspaper",
+      "zh": "报纸",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Aurelia",
+      "zh": "奥蕾莉娅",
+      "acts": [
+        "act1",
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Cova",
+      "zh": "科瓦",
+      "acts": [
+        "act1"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "location",
+      "en": "Coast",
+      "zh": "海岸",
+      "acts": [
+        "act1"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "location",
+      "en": "Enter the Tower",
+      "zh": "进入灯塔",
+      "acts": [
+        "act1"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Some jerk",
+      "zh": "讨厌鬼",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Student",
+      "zh": "学生",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Librarian",
+      "zh": "图书管理员",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Librarian",
+      "zh": "图书管理员",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Lussem v Holden",
+      "zh": "拉森诉霍尔登案",
+      "acts": [
+        "act2"
+      ],
+      "notes": "案件名，与带句点的 v. 同译。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Suspicious Photo",
+      "zh": "可疑的照片",
+      "acts": [
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "mp",
+      "zh": "mp",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "内部简写，无可见说明，保留大小写，不擅自展开。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Cleaning Spray",
+      "zh": "清洁喷雾",
+      "acts": [
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Tender Mender",
+      "zh": "柔情修补剂",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "清洁喷雾商品名，瓶上缩写 T.M.。与柔情借贷、柔情搅拌机共用“柔情”两字。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Suitcase",
+      "zh": "手提箱",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Holden's Business History",
+      "zh": "霍尔登的经商史",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Holes",
+      "zh": "孔洞",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Cube",
+      "zh": "魔方",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Notes on past incidents",
+      "zh": "往事备忘录",
+      "acts": [
+        "act2",
+        "act3"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Cube (solved)",
+      "zh": "魔方（已还原）",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "drill",
+      "zh": "电钻",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "按后文 electric drill。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Cutter",
+      "zh": "玻璃刀",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "按后文 glass cutter，不是美工刀。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Remote",
+      "zh": "遥控器",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Judge",
+      "zh": "审判长",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Hellinger",
+      "zh": "海林格",
+      "acts": [
+        "act2",
+        "act_delta"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Victoria",
+      "zh": "维多利亚",
+      "acts": [
+        "act2",
+        "act3"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Poly",
+      "zh": "波利",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Neland",
+      "zh": "尼兰德",
+      "acts": [
+        "act2",
+        "act3",
+        "act_delta"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Student",
+      "zh": "学生",
+      "acts": [
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Lilian",
+      "zh": "莉莉安",
+      "acts": [
+        "act2",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Lilian & Susan",
+      "zh": "莉莉安与苏珊",
+      "acts": [
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "location",
+      "en": "Side Room",
+      "zh": "侧室",
+      "acts": [
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "location",
+      "en": "Main Hall",
+      "zh": "大厅",
+      "acts": [
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "location",
+      "en": "Crime Scene",
+      "zh": "案发现场",
+      "acts": [
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "location",
+      "en": "Display Room",
+      "zh": "陈列室",
+      "acts": [
+        "act2"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Mariko Polo",
+      "zh": "玛丽子·波罗",
+      "acts": [
+        "act3",
+        "act_delta"
+      ],
+      "notes": "Polo 和 Poly 只差一个字母，保留“罗／利”的区别。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Mariko",
+      "zh": "玛丽子",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Mariko Poly",
+      "zh": "玛丽子·波利",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "注意与 Mariko Polo 区分。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Chain right",
+      "zh": "右侧锁链",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "chainright",
+      "zh": "右侧锁链",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Chain left",
+      "zh": "左侧锁链",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "chainleft",
+      "zh": "左侧锁链",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "显示组件或演出用名称。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Lussem v. Holden",
+      "zh": "拉森诉霍尔登案",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "案件名，与不带句点的 v 同译。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Joint Affidavit",
+      "zh": "联合宣誓书",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Shelf",
+      "zh": "架子",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Gardt's Autopsy",
+      "zh": "加德的尸检报告",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Second Gun",
+      "zh": "第二把枪",
+      "acts": [
+        "act3"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Holden's Gun",
+      "zh": "霍尔登的枪",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Study Key",
+      "zh": "书房钥匙",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Chess",
+      "zh": "国际象棋",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Drone",
+      "zh": "无人机",
+      "acts": [
+        "act3",
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Dowe",
+      "zh": "多伊",
+      "acts": [
+        "act3",
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "GhfJMfujOGmeoi",
+      "zh": "GhfJMfujOGmeoi",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "CZhfdjgsgulgsik",
+      "zh": "CZhfdjgsgulgsik",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "UGnslskgHLgs",
+      "zh": "UGnslskgHLgs",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Gsugfnmdkjrrdl",
+      "zh": "Gsugfnmdkjrrdl",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "VUNgjflrhdkrölh",
+      "zh": "VUNgjflrhdkrölh",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "CSiofaJNAfe",
+      "zh": "CSiofaJNAfe",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Lfusgishl",
+      "zh": "Lfusgishl",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Pgmsjlmhskjlmhl",
+      "zh": "Pgmsjlmhskjlmhl",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "omPimgordkmr",
+      "zh": "omPimgordkmr",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Jnfsogishsödrh",
+      "zh": "Jnfsogishsödrh",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "MKopyskfsjgh",
+      "zh": "MKopyskfsjgh",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "GJUsknjbdmlgik",
+      "zh": "GJUsknjbdmlgik",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "recap1",
+      "zh": "recap1",
+      "acts": [
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "recap1",
+      "zh": "recap1",
+      "acts": [
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "recap2",
+      "zh": "recap2",
+      "acts": [
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "recap2",
+      "zh": "recap2",
+      "acts": [
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "recap3",
+      "zh": "recap3",
+      "acts": [
+        "act_delta",
+        "act_omicron"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "sigGNEIsljgk",
+      "zh": "sigGNEIsljgk",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "UfnsuZINHJVG",
+      "zh": "UfnsuZINHJVG",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "BgesgumUONum",
+      "zh": "BgesgumUONum",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "PfdniBIZgids",
+      "zh": "PfdniBIZgids",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "ZfdjngOgnmedof",
+      "zh": "ZfdjngOgnmedof",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "QjnfNUfnd",
+      "zh": "QjnfNUfnd",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "OFsimfujsOUFNBs",
+      "zh": "OFsimfujsOUFNBs",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "AOdkgipsmps",
+      "zh": "AOdkgipsmps",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Isfnspeigmsp",
+      "zh": "Isfnspeigmsp",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Rnguslhsf",
+      "zh": "Rnguslhsf",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Uogusngojrd",
+      "zh": "Uogusngojrd",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Nngsuehndjx",
+      "zh": "Nngsuehndjx",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "SIZBhjdgk",
+      "zh": "SIZBhjdgk",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "TNUONmjjNHJ",
+      "zh": "TNUONmjjNHJ",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "NdhzbiZndoiMPfoPOF",
+      "zh": "NdhzbiZndoiMPfoPOF",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "LseBZsfbsiMdfd",
+      "zh": "LseBZsfbsiMdfd",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "JKfbhjskhezwuirozmf",
+      "zh": "JKfbhjskhezwuirozmf",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Fsufjsujgdoh",
+      "zh": "Fsufjsujgdoh",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "GhdJskEOcMbnJmefjs",
+      "zh": "GhdJskEOcMbnJmefjs",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "SPDmfshgNPs",
+      "zh": "SPDmfshgNPs",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "IFfusgosi",
+      "zh": "IFfusgosi",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": "保留原始代号和大小写，避免暗示身份。"
+    },
+    {
+      "kind": "alias",
+      "en": "Guest",
+      "zh": "来宾",
+      "acts": [
+        "act_delta"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Timeline",
+      "zh": "时间线",
+      "acts": [
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.long_name",
+      "en": "Junio Zanoch Driehl",
+      "zh": "朱尼奥·扎诺克·德里尔",
+      "acts": [
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "profiles.short_name",
+      "en": "Driehl",
+      "zh": "德里尔",
+      "acts": [
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Nonmaleficence",
+      "zh": "不伤害原则",
+      "acts": [
+        "act_omicron"
+      ],
+      "notes": "证物名用医学伦理原则全称。房间另称“不伤害室”。"
+    },
+    {
+      "kind": "evidence.name",
+      "en": "Disposed Tools",
+      "zh": "丢弃的工具",
+      "acts": [
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "aurelia",
+      "zh": "奥蕾莉娅",
+      "acts": [
+        "act_omicron"
+      ],
+      "notes": ""
+    },
+    {
+      "kind": "alias",
+      "en": "Driehl",
+      "zh": "德里尔",
+      "acts": [
+        "act_omicron"
+      ],
+      "notes": ""
+    }
+  ]
+}

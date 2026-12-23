@@ -1,0 +1,546 @@
+{
+  "engine": {
+    "date_format": {
+      "en": "d/m/Y",
+      "zh": "Y/m/d"
+    },
+    "time_format": {
+      "en": "H:i",
+      "zh": "H:i"
+    },
+    "home": {
+      "en": "Home",
+      "zh": "首页"
+    },
+    "search": {
+      "en": "Games",
+      "zh": "游戏"
+    },
+    "manager": {
+      "en": "Manager",
+      "zh": "管理"
+    },
+    "forums": {
+      "en": "Forums",
+      "zh": "论坛"
+    },
+    "help": {
+      "en": "Help",
+      "zh": "帮助"
+    },
+    "about": {
+      "en": "About",
+      "zh": "关于"
+    },
+    "copyright_aao": {
+      "en": "Ace Attorney Online © Unas & Spparrow 2006–<year>. It is forbidden to copy content from this website without the webmaster's consent.",
+      "zh": "Ace Attorney Online 版权所有 © Unas 与 Spparrow 2006–<year>。未经站长同意，禁止复制本站内容。"
+    },
+    "copyright_capcom": {
+      "en": "Ace Attorney® and associated properties are © Capcom, Ltd. Ace Attorney Online is not associated with Capcom and is run solely by fans.",
+      "zh": "《逆转裁判》® 及相关作品版权归 Capcom 公司所有。Ace Attorney Online 与 Capcom 无关联，完全由爱好者运营。"
+    },
+    "disclaimer_title": {
+      "en": "Disclaimer",
+      "zh": "免责声明"
+    },
+    "disclaimer_text": {
+      "en": "This website enables you to highlight your creativity. It is not a way to avoid buying Ace Attorney games.",
+      "zh": "本站供你发挥创意。请勿以此代替购买《逆转裁判》系列游戏。"
+    },
+    "profile_judge": {
+      "en": "Judge",
+      "zh": "法官"
+    },
+    "not_loaded": {
+      "en": "The trial could not be loaded",
+      "zh": "无法加载本案。"
+    },
+    "trial_edited_since_save": {
+      "en": "The trial has been edited since you saved your game. This might result in an inconsistent game.",
+      "zh": "本案在你上次存档后有过修改。读取此存档可能导致游戏状态不一致。"
+    },
+    "trial_doesnt_match_save": {
+      "en": "The save you provided was not created on this trial.",
+      "zh": "这份存档并非来自本案。"
+    },
+    "tech_save_env_not_initialised": {
+      "en": "The saving environment was not initialised properly. Saving is disabled. Please report this issue on the forums and give a link to this page.",
+      "zh": "存档环境初始化失败，存档功能已停用。请到论坛报告问题，并附上本页链接。"
+    },
+    "start": {
+      "en": "Start",
+      "zh": "开始"
+    },
+    "loading_sounds": {
+      "en": "Loading sounds:",
+      "zh": "正在加载音频…"
+    },
+    "loading_images": {
+      "en": "Loading images:",
+      "zh": "正在加载图像…"
+    },
+    "end": {
+      "en": "The End",
+      "zh": "完"
+    },
+    "press": {
+      "en": "Press",
+      "zh": "威慑"
+    },
+    "present": {
+      "en": "Present",
+      "zh": "出示"
+    },
+    "examine": {
+      "en": "Examine",
+      "zh": "调查"
+    },
+    "move": {
+      "en": "Move",
+      "zh": "移动"
+    },
+    "talk": {
+      "en": "Talk",
+      "zh": "交谈"
+    },
+    "back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "profiles": {
+      "en": "Profiles",
+      "zh": "人物资料"
+    },
+    "evidence": {
+      "en": "Evidence",
+      "zh": "证物"
+    },
+    "select": {
+      "en": "Select",
+      "zh": "选择"
+    },
+    "check": {
+      "en": "Check",
+      "zh": "查看"
+    },
+    "player_settings": {
+      "en": "Settings",
+      "zh": "设置"
+    },
+    "mute": {
+      "en": "Mute",
+      "zh": "静音"
+    },
+    "instant_text_typing": {
+      "en": "Instant text typing",
+      "zh": "立即显示全文"
+    },
+    "night_mode": {
+      "en": "Night mode",
+      "zh": "夜间模式"
+    },
+    "pixelated": {
+      "en": "Pixelated",
+      "zh": "像素模式"
+    },
+    "text_speed": {
+      "en": "Text speed",
+      "zh": "文字速度"
+    },
+    "blip_volume": {
+      "en": "Blip volume",
+      "zh": "打字音量"
+    },
+    "expand_descriptions": {
+      "en": "Expand descriptions",
+      "zh": "展开描述"
+    },
+    "body_width": {
+      "en": "Page width",
+      "zh": "页面宽度"
+    },
+    "screen_scale": {
+      "en": "Screen scale",
+      "zh": "画面缩放"
+    },
+    "evidence_width": {
+      "en": "Evidence width",
+      "zh": "证物栏宽度"
+    },
+    "settings_width": {
+      "en": "Settings width",
+      "zh": "设置栏宽度"
+    },
+    "panel_arrangement": {
+      "en": "Panel arrangement",
+      "zh": "面板排列"
+    },
+    "tab_position": {
+      "en": "Tab position",
+      "zh": "标签位置"
+    },
+    "narrow_mode": {
+      "en": "Narrow mode",
+      "zh": "窄屏模式"
+    },
+    "hide_header": {
+      "en": "Hide header",
+      "zh": "隐藏标题"
+    },
+    "fullscreen": {
+      "en": "Fullscreen",
+      "zh": "全屏"
+    },
+    "action_proceed": {
+      "en": "Proceed",
+      "zh": "继续"
+    },
+    "action_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "action_press_present": {
+      "en": "Press / Present",
+      "zh": "威慑 / 出示"
+    },
+    "action_statements": {
+      "en": "Statement navigation",
+      "zh": "切换证言"
+    },
+    "option_navigation": {
+      "en": "Option navigation",
+      "zh": "切换选项"
+    },
+    "player_saves": {
+      "en": "Game saves",
+      "zh": "游戏存档"
+    },
+    "save_new": {
+      "en": "New save",
+      "zh": "新建存档"
+    },
+    "load_latest": {
+      "en": "Load latest",
+      "zh": "读取最新存档"
+    },
+    "save_explain": {
+      "en": "Game saves are stored in your web browser. If you go to a different computer or if your browser's cache is cleared, you will lose your saves.\n\nTo avoid that, or to share saved games with other people, you can right click the save link, copy the link address, and store it in a safer place.",
+      "zh": "游戏存档保存在当前浏览器中。更换电脑或清理浏览器缓存后，存档会丢失。\n\n如需备份或分享存档，可右键点击存档链接，复制链接地址并妥善保存。"
+    },
+    "save_error_game_not_started": {
+      "en": "You cannot save the game before starting it.",
+      "zh": "请先开始游戏。"
+    },
+    "save_error_pending_timer": {
+      "en": "You cannot save during a timed frame. Please wait.",
+      "zh": "自动演出期间无法存档，请稍候。"
+    },
+    "save_error_frame_typing": {
+      "en": "You cannot save while the text is typing. Please wait.",
+      "zh": "请等文字显示完毕后再存档。"
+    },
+    "player_debug": {
+      "en": "Debugger",
+      "zh": "调试器"
+    },
+    "debug_status": {
+      "en": "Player status",
+      "zh": "播放器状态"
+    },
+    "frame_id": {
+      "en": "Frame ID#",
+      "zh": "帧编号"
+    },
+    "frame_index": {
+      "en": "Frame index",
+      "zh": "帧索引"
+    },
+    "debug_vars": {
+      "en": "Variables",
+      "zh": "变量"
+    },
+    "add_var": {
+      "en": "Define a variable",
+      "zh": "定义变量"
+    },
+    "var_name": {
+      "en": "Name of the variable",
+      "zh": "变量名"
+    },
+    "debug_cr": {
+      "en": "Court records",
+      "zh": "法庭记录"
+    },
+    "debug_scenes": {
+      "en": "Scenes",
+      "zh": "场景"
+    },
+    "debug_frames": {
+      "en": "Frames",
+      "zh": "帧"
+    },
+    "show_frame": {
+      "en": "Watch another frame",
+      "zh": "跳转至其他帧"
+    },
+    "text_engine_missing_closing_tag": {
+      "en": "A closing tag for a text effect is missing. The game cannot continue.",
+      "zh": "文字特效缺少结束标记，游戏无法继续。"
+    }
+  },
+  "interface": {
+    "AAO   /   OFFLINE PLAYER": {
+      "en": "AAO   /   OFFLINE PLAYER",
+      "zh": "AAO · 离线播放器"
+    },
+    "· Browser edition": {
+      "en": "· Browser edition",
+      "zh": "· 浏览器版"
+    },
+    "proceed": {
+      "en": "proceed",
+      "zh": "继续"
+    },
+    "back statement": {
+      "en": "back statement",
+      "zh": "上一条证言"
+    },
+    "forward statement": {
+      "en": "forward statement",
+      "zh": "下一条证言"
+    },
+    "switch tab": {
+      "en": "switch tab",
+      "zh": "切换标签"
+    },
+    "press witness": {
+      "en": "press witness",
+      "zh": "威慑"
+    },
+    "present evidence": {
+      "en": "present evidence",
+      "zh": "出示证物"
+    },
+    "save": {
+      "en": "save",
+      "zh": "存档"
+    },
+    "load latest": {
+      "en": "load latest",
+      "zh": "读取最新存档"
+    },
+    "reset settings": {
+      "en": "reset settings",
+      "zh": "重置设置"
+    },
+    "fullscreen": {
+      "en": "fullscreen",
+      "zh": "全屏"
+    },
+    "Start (hold)": {
+      "en": "Start (hold)",
+      "zh": "长按 Start"
+    },
+    "Language": {
+      "en": "Language",
+      "zh": "语言"
+    },
+    "Case Library": {
+      "en": "Case Library",
+      "zh": "章节选择"
+    },
+    "OFFLINE PLAYER": {
+      "en": "OFFLINE PLAYER",
+      "zh": "离线播放器"
+    },
+    "By Blackrune": {
+      "en": "By Blackrune",
+      "zh": "作者 Blackrune"
+    },
+    "Act I": {
+      "en": "Act I",
+      "zh": "第一幕"
+    },
+    "Act II": {
+      "en": "Act II",
+      "zh": "第二幕"
+    },
+    "Act III": {
+      "en": "Act III",
+      "zh": "第三幕"
+    },
+    "Act Delta": {
+      "en": "Act Delta",
+      "zh": "第四幕 Δ"
+    },
+    "Act Omicron": {
+      "en": "Act Omicron",
+      "zh": "第五幕 Ο"
+    },
+    "Open an act and choose Settings → Game saves to load a save or connect a save folder. Drag a header to reorder panels. Double-click a divider to reset the layout.": {
+      "en": "Open an act and choose Settings → Game saves to load a save or connect a save folder. Drag a header to reorder panels. Double-click a divider to reset the layout.",
+      "zh": "进入章节后，在「设置 → 游戏存档」中读档或连接存档文件夹。拖动栏顶可以换位，双击分隔线可恢复默认布局。"
+    },
+    "Based on": {
+      "en": "Based on",
+      "zh": "基于"
+    },
+    "Browser edition": {
+      "en": "Browser edition",
+      "zh": "浏览器版"
+    },
+    "Court Record": {
+      "en": "Court Record",
+      "zh": "法庭记录"
+    },
+    "Story": {
+      "en": "Story",
+      "zh": "剧情"
+    },
+    "Library": {
+      "en": "Library",
+      "zh": "章节选择"
+    },
+    "Dialogue": {
+      "en": "Dialogue",
+      "zh": "对白历史"
+    },
+    "Dialogue will appear here as you play.": {
+      "en": "Dialogue will appear here as you play.",
+      "zh": "剧情开始后，台词会显示在这里。"
+    },
+    "Drag to reorder · Double-click to reset": {
+      "en": "Drag to reorder · Double-click to reset",
+      "zh": "拖动换位 · 双击恢复布局"
+    },
+    "Drag to resize · Double-click to reset": {
+      "en": "Drag to resize · Double-click to reset",
+      "zh": "拖动调整宽度 · 双击恢复布局"
+    },
+    "Use save folder": {
+      "en": "Use save folder",
+      "zh": "连接存档文件夹"
+    },
+    "Browser saves": {
+      "en": "Browser saves",
+      "zh": "浏览器存档"
+    },
+    "Export": {
+      "en": "Export",
+      "zh": "导出"
+    },
+    "Import": {
+      "en": "Import",
+      "zh": "导入"
+    },
+    "Save folder": {
+      "en": "Save folder",
+      "zh": "存档文件夹"
+    },
+    "Stored in this browser. Export a copy before clearing site data.": {
+      "en": "Stored in this browser. Export a copy before clearing site data.",
+      "zh": "当前使用浏览器存档。清除网站数据前请先导出备份。"
+    },
+    "Browser saves active. Reconnect your save folder to access disk saves.": {
+      "en": "Browser saves active. Reconnect your save folder to access disk saves.",
+      "zh": "当前使用浏览器存档。请重新连接文件夹以读取磁盘存档。"
+    },
+    "Save operation failed. Keep the game open.": {
+      "en": "Save operation failed. Keep the game open.",
+      "zh": "存档操作失败，请勿关闭游戏。"
+    },
+    "Invalid save file": {
+      "en": "Invalid save file",
+      "zh": "存档文件无效"
+    },
+    "Invalid case": {
+      "en": "Invalid case",
+      "zh": "案件无效"
+    },
+    "Invalid save": {
+      "en": "Invalid save",
+      "zh": "存档无效"
+    },
+    "Invalid timestamp": {
+      "en": "Invalid timestamp",
+      "zh": "时间戳无效"
+    },
+    "Music volume": {
+      "en": "Music volume",
+      "zh": "背景音乐"
+    },
+    "Sound effects": {
+      "en": "Sound effects",
+      "zh": "音效"
+    },
+    "Reset defaults": {
+      "en": "Reset defaults",
+      "zh": "恢复默认设置"
+    },
+    "Reset to defaults": {
+      "en": "Reset to defaults",
+      "zh": "恢复默认设置"
+    },
+    "Display": {
+      "en": "Display",
+      "zh": "显示"
+    },
+    "Controls": {
+      "en": "Controls",
+      "zh": "操作"
+    },
+    "Action": {
+      "en": "Action",
+      "zh": "动作"
+    },
+    "Keyboard": {
+      "en": "Keyboard",
+      "zh": "键盘"
+    },
+    "Gamepad": {
+      "en": "Gamepad",
+      "zh": "手柄"
+    },
+    "Layout": {
+      "en": "Layout",
+      "zh": "布局"
+    },
+    "Stack": {
+      "en": "Stack",
+      "zh": "堆叠"
+    },
+    "Tabs": {
+      "en": "Tabs",
+      "zh": "标签页"
+    },
+    "Plugins": {
+      "en": "Plugins",
+      "zh": "插件"
+    },
+    "No plugins loaded.": {
+      "en": "No plugins loaded.",
+      "zh": "未加载插件。"
+    },
+    "Load Plugin": {
+      "en": "Load Plugin",
+      "zh": "加载插件"
+    },
+    "Attach Code...": {
+      "en": "Attach Code...",
+      "zh": "添加代码…"
+    },
+    "Hide": {
+      "en": "Hide",
+      "zh": "隐藏"
+    },
+    "English fallback for untranslated text.": {
+      "en": "English fallback for untranslated text.",
+      "zh": "简体中文由 GPT 6.3 Astra 翻译，待人工校对。"
+    },
+    "Switch language": {
+      "en": "Switch language",
+      "zh": "切换语言"
+    }
+  }
+}

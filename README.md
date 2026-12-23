@@ -1,0 +1,17 @@
+[简体中文](README.zh-CN.md)
+
+# Turnabout in the Lighthouse of Lunacy
+
+Play all five acts of Blackrune’s case offline in English or Simplified Chinese.
+
+[Download the full player from Releases](https://github.com/Jimmyzzt/Turnabout-in-the-Lighthouse-of-Lunacy-Player/releases/latest/download/Lighthouse.zip)
+
+Extract the entire ZIP, then open **Lighthouse/Play.html** in Chrome or Edge. Keep the Player folder beside Play.html. Press **T** to switch languages. Use **Settings → Game saves** to export your progress or choose a save folder.
+
+GPT 6.3 Astra completed the Simplified Chinese translation. Human proofreading is planned. The translation is built into this player. The [translation sources](Localization/) and translator’s afterword contain major spoilers.
+
+## Credits
+
+- Original case by **Blackrune** on [Ace Attorney Online](https://aaonline.fr/).
+- Offline engine adapted from [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player) by **TheMystery28**.
+- Original platform and game engine by the **Ace Attorney Online** team.
