@@ -12,6 +12,6 @@ GPT 6.3 Astra completed the Simplified Chinese translation. Human proofreading i
 
 ## Credits
 
-- Original case by **Blackrune** on [Ace Attorney Online](https://aaonline.fr/).
+- Original case by [**Blackrune**](https://github.com/Blackrune) on [Ace Attorney Online](https://aaonline.fr/).
 - Offline engine adapted from [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player) by **TheMystery28**.
 - Original platform and game engine by the **Ace Attorney Online** team.

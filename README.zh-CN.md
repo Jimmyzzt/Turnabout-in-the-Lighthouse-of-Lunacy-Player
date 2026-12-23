@@ -14,6 +14,6 @@ Blackrune 创作的《狂乱灯塔的逆转》全五幕离线播放器，支持�
 
 ## 致谢
 
-- 案件原作由 **Blackrune** 创作，发布于 [Ace Attorney Online](https://aaonline.fr/)。
+- 案件原作由 [**Blackrune**](https://github.com/Blackrune) 创作，发布于 [Ace Attorney Online](https://aaonline.fr/)。
 - 离线引擎改编自 **TheMystery28** 开发的 [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player)。
 - 原始创作平台及游戏引擎由 **Ace Attorney Online** 团队提供。
