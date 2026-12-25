@@ -95,6 +95,7 @@
  .desk-stage{display:block;overflow:auto;scrollbar-width:thin}
  .desk-stage #screens{width:256px!important;margin:0!important;transform-origin:top left;transform:scale(var(--fit))!important}
  .desk-edge{display:block;position:absolute;top:0;bottom:0;width:10px;transform:translateX(-50%);cursor:col-resize;touch-action:none;z-index:20}
+ #content.cr-check .desk-edge{display:none}
  .desk-edge:after{content:'';position:absolute;inset:0 3px;background:var(--color-border-panel);border-radius:3px}
  .desk-edge:hover:after,.desk-edge.active:after{background:#b97840}
  #player_settings details:has([data-locale-content=screen_scale]){display:none!important}

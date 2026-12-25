@@ -131,5 +131,6 @@ if(!fs.existsSync(glossary))fs.writeFileSync(glossary,JSON.stringify({
  candidates:[...terms.values()]
 },null,2)+'\n')
 json(glossary)
-fs.writeFileSync(path.join(game,'translations.js'),'window.AAOTranslations='+JSON.stringify({acts:output,ui:interfaceText,engine:engineText})+';\n')
+const images=json(path.join(folder,'evidence-images.json'))
+fs.writeFileSync(path.join(game,'translations.js'),'window.AAOTranslations='+JSON.stringify({acts:output,ui:interfaceText,engine:engineText,images})+';\n')
 

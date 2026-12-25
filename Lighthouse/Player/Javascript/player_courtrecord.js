@@ -89,6 +89,7 @@ function checkCrElement(type, id)
 		addClass(contents.childNodes[page_index], 'open');
 		
 		current_page = page_index;
+		showEvidenceTranslation(elt.check_button_data[page_index]);
 	}
 	
 	var elt = getRowById(type, id);

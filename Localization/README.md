@@ -2,6 +2,10 @@
 
 The editable catalogs live here. Only the compiled translations in Lighthouse/Player/translations.js are distributed with the game. These catalogs contain spoilers.
 
+## Evidence images
+
+Edit `evidence-images.json` using the exact image filename, including its numeric suffix. Keep updated reports separate to avoid revealing later clues. Start a line with `>` for handwritten notes. Use `\n` for line breaks. Images without an entry show no overlay. Run `node tools/localize.cjs` from the repository root to rebuild the offline catalog.
+
 ## Workflow
 
 1. Read glossary.json first. Its candidates are suggestions for review. They do not automatically replace text in the game. Record agreed Chinese terminology and context in the glossary.
