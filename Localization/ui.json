@@ -86,7 +86,7 @@
     },
     "press": {
       "en": "Press",
-      "zh": "威慑"
+      "zh": "追问"
     },
     "present": {
       "en": "Present",
@@ -202,7 +202,7 @@
     },
     "action_press_present": {
       "en": "Press / Present",
-      "zh": "威慑 / 出示"
+      "zh": "追问 / 出示"
     },
     "action_statements": {
       "en": "Statement navigation",
@@ -316,7 +316,7 @@
     },
     "press witness": {
       "en": "press witness",
-      "zh": "威慑"
+      "zh": "追问"
     },
     "present evidence": {
       "en": "present evidence",

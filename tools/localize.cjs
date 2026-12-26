@@ -131,6 +131,15 @@ if(!fs.existsSync(glossary))fs.writeFileSync(glossary,JSON.stringify({
  candidates:[...terms.values()]
 },null,2)+'\n')
 json(glossary)
+const hints=json(path.join(folder,'author-hints.json'))
+for(const id of Object.keys(output)){
+ if(!hints[id]?.length)throw Error('Missing author hints for '+id)
+ for(const [en,zh,rows] of hints[id]){
+   if(!en||!zh||!rows.length||rows.some(([key,original,translated])=>!key||!original?.trim()||!translated?.trim()))
+     throw Error('Incomplete author hints for '+id+' / '+en)
+ }
+}
+fs.writeFileSync(path.join(game,'author-hints.js'),'// Blackrune, AAO topic 13616, archived July 11, 2024.\nconst authorHints = '+JSON.stringify(hints,null,2)+'\n')
 const images=json(path.join(folder,'evidence-images.json'))
 fs.writeFileSync(path.join(game,'translations.js'),'window.AAOTranslations='+JSON.stringify({acts:output,ui:interfaceText,engine:engineText,images})+';\n')
 

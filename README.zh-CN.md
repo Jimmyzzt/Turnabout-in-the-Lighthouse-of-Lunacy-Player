@@ -4,6 +4,8 @@
 
 Blackrune 创作的《狂乱灯塔的逆转》全五幕离线播放器，支持英文和简体中文。
 
+卡关时，点击剧情栏的「作者提示」，按需展开 Blackrune 的原版攻略或中文译文。「章节选择」位于对白历史和设置旁。
+
 [从 Releases 下载完整播放器](https://github.com/Jimmyzzt/Turnabout-in-the-Lighthouse-of-Lunacy-Player/releases/latest/download/Lighthouse.zip)
 
 完整解压后，用 Chrome 或 Edge 打开 **Lighthouse/Play.html**。请将 Player 文件夹和 Play.html 放在同一目录。游戏中按 **T** 切换语言，在「设置 → 游戏存档」中可以导出进度或选择存档文件夹。

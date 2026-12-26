@@ -4,6 +4,8 @@
 
 Play all five acts of Blackrune’s case offline in English or Simplified Chinese.
 
+Open **Author Hints** in the Story bar for Blackrune’s bilingual walkthrough. Reveal only the hints you need. **Library** is beside Dialogue and Settings.
+
 [Download the full player from Releases](https://github.com/Jimmyzzt/Turnabout-in-the-Lighthouse-of-Lunacy-Player/releases/latest/download/Lighthouse.zip)
 
 Extract the entire ZIP, then open **Lighthouse/Play.html** in Chrome or Edge. Keep the Player folder beside Play.html. Press **T** to switch languages. Use **Settings → Game saves** to export your progress or choose a save folder.

@@ -1,6 +1,10 @@
 # Lighthouse translation guide
 
-The editable catalogs live here. Only the compiled translations in Lighthouse/Player/translations.js are distributed with the game. These catalogs contain spoilers.
+The editable catalogs live here. The game includes the compiled translations in Lighthouse/Player/translations.js and Lighthouse/Player/author-hints.js. These catalogs contain spoilers.
+
+## Author hints
+
+The source is Blackrune’s [original AAO walkthrough](https://web.archive.org/web/20240711041550/http://www.aaonline.fr/forum/viewtopic.php?t=13616). In `author-hints.json`, each act contains sections of the form `[English title, Chinese title, rows]`. Each row contains a disclosure label, the English original and the Chinese translation. Keep hints and solutions separate. Preserve English input strings and match in-game choice labels. Rebuild with the same command as the other catalogs.
 
 ## Evidence images
 

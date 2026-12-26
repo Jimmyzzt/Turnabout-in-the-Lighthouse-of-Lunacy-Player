@@ -96,7 +96,10 @@ function generateExaminePlace(place_id, target_frame_by_area, target_frame_by_ob
 	// Generate the place display
 	var place_display = new PlaceDisplay();
 	examination_container.appendChild(place_display.render);
-	place_display.setPlace(place);
+	place_display.setPlace(place, function() {
+		var render = place_display.render;
+		fitExamination(render, parseFloat(render.style.width), parseFloat(render.style.height));
+	});
 	
 	// Set clickable areas
 	for(var area in target_frame_by_area)
@@ -111,6 +114,12 @@ function generateExaminePlace(place_id, target_frame_by_area, target_frame_by_ob
 		var obj_split = object_str.split('#');
 		place_display.setObjectCallback(obj_split[0], obj_split[1], readFrame.bind(undefined, getRowIndexById('frames', target_frame_by_object[object_str])));
 	}
+}
+
+// Scale the entire layer so image-map coordinates stay in native pixels.
+function fitExamination(render, width, height)
+{
+	render.style.transform = 'scale(' + Math.min(1, 256 / width, 192 / height) + ')';
 }
 
 // Generate the panel to select an area/object in a place
@@ -158,6 +167,9 @@ function generateExaminePicture(img_uri, target_frame_by_area)
 	
 	// Generate background
 	var background = new Image();
+	background.onload = function() {
+		fitExamination(render, background.naturalWidth, background.naturalHeight);
+	};
 	background.src = img_uri;
 	background.useMap = '#examination_map';
 	render.appendChild(background);

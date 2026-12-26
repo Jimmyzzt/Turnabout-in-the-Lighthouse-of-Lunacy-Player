@@ -78,6 +78,53 @@ function generateCrElement(type, id)
 	return elt_container;
 }
 
+// Keep zoom local to the full-size page, independent of thumbnails and translation.
+function setupEvidenceZoom(page, img)
+{
+	let zoom = 1, x = 0, y = 0, drag;
+	img.draggable = false;
+	function draw() {
+		const w = page.clientWidth, h = page.clientHeight;
+		const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+		const limitX = Math.max(0, (img.naturalWidth * scale - w) / 2);
+		const limitY = Math.max(0, (img.naturalHeight * scale - h) / 2);
+		x = Math.max(-limitX, Math.min(limitX, x));
+		y = Math.max(-limitY, Math.min(limitY, y));
+		img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + zoom + ')';
+		page.classList.toggle('zoomed', zoom > 1);
+	}
+	page.resetZoom = function() {
+		zoom = 1;
+		x = y = 0;
+		drag = null;
+		img.style.transform = '';
+		page.classList.remove('zoomed');
+	};
+	page.ondblclick = page.resetZoom;
+	page.addEventListener('wheel', function(e) {
+		if (!img.naturalWidth || !e.deltaY || e.ctrlKey) return;
+		e.preventDefault();
+		const rect = page.getBoundingClientRect();
+		const next = Math.max(0.5, Math.min(8, zoom * Math.pow(1.2, -Math.sign(e.deltaY))));
+		x += (e.clientX - rect.left - rect.width / 2 - x) * (1 - next / zoom);
+		y += (e.clientY - rect.top - rect.height / 2 - y) * (1 - next / zoom);
+		zoom = next;
+		draw();
+	}, {passive: false});
+	page.onpointerdown = function(e) {
+		if (zoom <= 1 || e.button !== 0 || !e.isPrimary) return;
+		page.setPointerCapture(e.pointerId);
+		drag = {id:e.pointerId, dx:e.clientX - x, dy:e.clientY - y};
+	};
+	page.onpointermove = function(e) {
+		if (!drag || drag.id !== e.pointerId) return;
+		x = e.clientX - drag.dx;
+		y = e.clientY - drag.dy;
+		draw();
+	};
+	page.onlostpointercapture = function() { drag = null; };
+}
+
 function checkCrElement(type, id)
 {
 	var current_page = 0;
@@ -89,6 +136,7 @@ function checkCrElement(type, id)
 		addClass(contents.childNodes[page_index], 'open');
 		
 		current_page = page_index;
+		contents.childNodes[page_index].resetZoom?.();
 		showEvidenceTranslation(elt.check_button_data[page_index]);
 	}
 	
@@ -133,6 +181,7 @@ function checkCrElement(type, id)
 					// Contents
 					var img = new Image();
 					img.src = data.content;
+					setupEvidenceZoom(contents_div, img);
 					contents_div.appendChild(img);
 					break;
 				

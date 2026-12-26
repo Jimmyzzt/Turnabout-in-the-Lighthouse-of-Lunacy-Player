@@ -73,8 +73,12 @@
  .desk-bar:before{content:'⠿';color:#ffdcac;font:20px system-ui}
  .desk-bar button,.desk-bar a{background:none;border:none;color:white;font:inherit;cursor:pointer;padding:3px 6px;white-space:nowrap;box-shadow:none;text-decoration:none}
  .desk-bar button[aria-pressed=true]{background:var(--color-bg-panel);color:var(--color-text-heading);border-radius:4px}
- .desk-bar a{margin-left:auto;font-size:12px;border:1px solid #ffdfb4;border-radius:4px;padding:2px 9px;background:#32160455}
- .desk-bar a:hover,.desk-bar a:focus-visible{background:#ffdfb4;color:#592605}
+ .desk-bar .desk-link{margin-left:auto;font-size:12px;border:1px solid #ffdfb4;border-radius:4px;padding:2px 9px;background:#32160455}
+ .desk-bar .desk-link:hover,.desk-bar .desk-link:focus-visible{background:#ffdfb4;color:#592605}
+ .desk-bar.compact{gap:2px;padding:0 4px;font-size:12px}
+ .desk-bar.compact button,.desk-bar.compact .desk-link{padding:2px 3px}
+ .desk-bar.compact:before{font-size:14px}
+ #player-parametres>.desk-bar{height:auto;min-height:32px;flex-wrap:wrap}
  #courtrecord .courtrecord-switchview,#courtrecord .courtrecord-switchview *{user-select:none;cursor:pointer}
  .desk-bar.target{box-shadow:inset 0 0 0 3px #ffd652}
  .night-mode .desk-bar{background:linear-gradient(#59473b,#382619)}
@@ -114,7 +118,7 @@
    row.append(el)
    return el
  }
- const bars=['Court Record','Story <a href="../Play.html">Library</a>','<button>Dialogue</button><button>Settings</button>'].map(label=>{
+ const bars=['Court Record','Story','<button>Dialogue</button><button>Settings</button><a class="desk-link" href="../Play.html">Library</a>'].map(label=>{
    const bar=make('desk-bar notranslate',label)
    bar.title='Drag to reorder · Double-click to reset'
    return bar
@@ -123,6 +127,9 @@
  log.id='desk-log'
  side.prepend(log)
  const tabs=bars[2].querySelectorAll('button')
+ const hints=setupHintViewer(bars[2].querySelector('a'))
+ bars[1].append(hints)
+ new ResizeObserver(([entry])=>bars[2].classList.toggle('compact',entry.target.offsetWidth<265)).observe(bars[2])
  const scroll=[0,0]
  let tab=Number(localStorage.deskTab||0)
  function select(i){
@@ -143,9 +150,11 @@
  let sizes=[]
  function draw(){
    if(!wide.matches){
+     if(hints.parentNode!==bars[2])bars[2].insertBefore(hints,bars[2].lastElementChild)
      side.prepend(bars[2])
      return
    }
+   if(hints.parentNode!==bars[1])bars[1].append(hints)
    if(bars[2].parentNode!==row)row.append(bars[2])
    document.body.style.setProperty('--desk-width',layout.width+'vw')
    const w=row.clientWidth-12,h=row.clientHeight-32
