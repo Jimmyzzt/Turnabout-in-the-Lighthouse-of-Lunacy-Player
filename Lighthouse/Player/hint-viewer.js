@@ -27,23 +27,37 @@ function setupHintViewer(library) {
   const names = {'Side Room':'侧室','Main Hall':'大厅','Display Room':'陈列室',
     'Crime Scene':'案发现场',Train:'列车',Coast:'海岸',Continue:'后续步骤',
     'Thought route':'思维路线',Walkthrough:'通关步骤'}
+  const refresh = []
   function render() {
     dialog.replaceChildren()
     const header = add(dialog,'div')
     const chapter = chapters[id]
-    add(header,'strong',trigger.textContent+' · '+label('Act '+chapter[0],chapter[1])).id = 'hints-heading'
-    add(header,'button',label('Close','关闭')).onclick = () => dialog.close()
+    const heading = add(header,'strong')
+    heading.id = 'hints-heading'
+    const close = add(header,'button','×')
+    close.onclick = () => dialog.close()
     const body = add(dialog,'section')
-    add(body,'p',label('Blackrune’s original walkthrough. Open one hint at a time. Solutions reveal answers.',
-      '原作者 Blackrune 的攻略。建议逐条展开提示，解答和通关步骤会直接揭晓答案。'))
+    const intro = add(body,'p')
     const toggle = add(body,'label')
     const check = add(toggle,'input')
     check.type = 'checkbox'
-    toggle.append(label(' Show section titles (possible spoilers)',' 显示小节标题（可能含剧透）'))
+    const caption = add(toggle,'span')
+    refresh.push(()=>{
+      heading.textContent = trigger.textContent+' · '+label('Act '+chapter[0],chapter[1])
+      close.setAttribute('aria-label',label('Close','关闭'))
+      intro.textContent = label('Blackrune’s original walkthrough. Open one hint at a time. Solutions reveal answers.',
+        '原作者 Blackrune 的攻略。建议逐条展开提示，解答和通关步骤会直接揭晓答案。')
+      caption.textContent = label(' Show section titles (possible spoilers)',' 显示小节标题（可能含剧透）')
+    })
     authorHints[id].forEach(([en,zh,rows],i)=>{
       const section = add(body,'details')
-      const title = add(section,'summary',label('Section ','小节 ')+(i+1))
-      const subtitle = add(title,'span',' · '+label(en,zh))
+      const title = add(section,'summary')
+      const number = add(title,'span')
+      const subtitle = add(title,'span')
+      refresh.push(()=>{
+        number.textContent = label('Section ','小节 ')+(i+1)
+        subtitle.textContent = ' · '+label(en,zh)
+      })
       subtitle.hidden = true
       function updateTitle(){ subtitle.hidden = !section.open && !check.checked }
       check.addEventListener('change',updateTitle)
@@ -56,10 +70,16 @@ function setupHintViewer(library) {
         const hint = key.startsWith('Hint')
         part.className = hint ? 'clue' : 'answer'
         const name = names[key] || key.replace('Hint','提示').replace('Solution','解答')
-        add(part,'summary',label(key,name))
+        const summary = add(part,'summary')
+        refresh.push(()=>{
+          summary.textContent = label(key,name)
+          if (part.open) renderText()
+        })
         // Keep unrevealed answers out of page search and translation extensions.
-        part.ontoggle = () => {
-          if (!part.open) { part.querySelector('p')?.remove(); return }
+        part.ontoggle = renderText
+        function renderText() {
+          part.querySelector('p')?.remove()
+          if (!part.open) return
           const paragraph = add(part,'p')
           paragraph.lang = label('en','zh-CN')
           const text = label(original,translated)
@@ -71,15 +91,28 @@ function setupHintViewer(library) {
         }
       }
     })
+    refresh.forEach(fn=>fn())
   }
   function update() {
     trigger.textContent = label('Author Hints','作者提示')
-    if (dialog.open) render()
+    if (!dialog.open) return
+    // Keep the first visible hint in place when translated paragraphs change height.
+    const body = dialog.querySelector('section')
+    const relativeTop = node => node.getBoundingClientRect().top - body.getBoundingClientRect().top
+    const anchor = [...body.querySelectorAll('details details')].find(node=>
+      node.offsetHeight && relativeTop(node) + node.offsetHeight > 0 && relativeTop(node) < body.clientHeight)
+    const top = anchor && relativeTop(anchor)
+    const fraction = anchor && top < 0 ? top / anchor.offsetHeight : 0
+    refresh.forEach(fn=>fn())
+    if (anchor && body.scrollTop) {
+      const shift = relativeTop(anchor) - (fraction ? fraction * anchor.offsetHeight : top)
+      body.scrollTop += shift
+    }
   }
   document.addEventListener('aao-language',update)
   update()
   trigger.onclick = () => { render(); dialog.showModal() }
-  dialog.onclose = () => dialog.replaceChildren()
+  dialog.onclose = () => { refresh.length = 0; dialog.replaceChildren() }
   // Keep the player's shortcuts from acting behind the modal.
   for (const type of ['keydown','keyup']) window.addEventListener(type,event=>{
     if (dialog.open) event.stopPropagation()
