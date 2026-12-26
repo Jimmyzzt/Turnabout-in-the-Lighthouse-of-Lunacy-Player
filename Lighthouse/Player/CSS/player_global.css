@@ -1041,8 +1041,8 @@ a.courtrecord-switchview:active {
 #cr_item_check
 {
 	display: none; /* hidden by default */
-	
-	position: absolute;
+
+	position: fixed;
 	top: 0;
 	right: 0;
 	bottom: 0;
@@ -1103,10 +1103,11 @@ a.courtrecord-switchview:active {
 
 #screen-cr-item-check
 {
-	position: fixed;
+	position: absolute;
+	inset: 0;
 	width: 80%;
 	height: 80%;
-	margin: 0 5vw 5vh;
+	margin: auto;
 	display: flex;
 	flex-direction: row-reverse;
 	padding: 1em 0;

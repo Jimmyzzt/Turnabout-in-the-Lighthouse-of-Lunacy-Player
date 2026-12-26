@@ -186,6 +186,10 @@ function player_init()
 		registerEventHandler(document.getElementById('cr_evidence_switch'), 'click', function(){setClass(document.getElementById('courtrecord'), 'evidence');}, false);
 		registerEventHandler(document.getElementById('cr_profiles_switch'), 'click', function(){setClass(document.getElementById('courtrecord'), 'profiles');}, false);
 		registerEventHandler(document.getElementById('cr-item-check-back'), 'click', function(){removeClass(document.getElementById('content'), 'cr-check');}, false);
+		var overlay = document.getElementById('cr_item_check');
+		registerEventHandler(overlay, 'click', function(event){
+			if (event.target === overlay) document.getElementById('cr-item-check-back').click();
+		}, false);
 		
 		// Display the list of game saves.
 		refreshSavesList();
