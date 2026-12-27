@@ -3,6 +3,8 @@ const base=path.resolve(__dirname,'..'),folder=path.join(base,'Localization'),ga
 const json=file=>JSON.parse(fs.readFileSync(file,'utf8'))
 fs.mkdirSync(folder,{recursive:true})
 const output={}
+const images=json(path.join(folder,'evidence-images.json'))
+const updates=json(path.join(folder,'evidence-updates.json'))
 function catalog(name,source){
  const file=path.join(folder,name+'.json')
  if(!fs.existsSync(file))fs.writeFileSync(file,JSON.stringify(source,null,2)+'\n')
@@ -107,6 +109,14 @@ for(const [index,id] of ['140367','143328','143685','144345','145622'].entries()
  }
  collect(translated,'')
  output[id]=dict
+ for(const [key,phrases] of Object.entries(updates[id]||{})){
+   const [item,field]=key.split('.')
+   const page=d.evidence.find(e=>e.id===Number(item))?.check_button_data?.[Number(field.slice(4))]
+   const value=page?.type==='image'?images[path.basename(page.content)]:dict['evidence.'+key]
+   for(const phrase of phrases){
+     if(!phrase || value?.split(phrase).length!==2)throw Error('Check evidence update '+id+' / '+key+' / '+phrase)
+   }
+ }
  console.log(name,Object.keys(a.frames).length,'frames',Object.keys(a.choices).length,'choices',Object.keys(dict).length,'translations')
 }
 const ui={engine:{},interface:{}}
@@ -140,6 +150,5 @@ for(const id of Object.keys(output)){
  }
 }
 fs.writeFileSync(path.join(game,'author-hints.js'),'// Blackrune, AAO topic 13616, archived July 11, 2024.\nconst authorHints = '+JSON.stringify(hints,null,2)+'\n')
-const images=json(path.join(folder,'evidence-images.json'))
-fs.writeFileSync(path.join(game,'translations.js'),'window.AAOTranslations='+JSON.stringify({acts:output,ui:interfaceText,engine:engineText,images})+';\n')
+fs.writeFileSync(path.join(game,'translations.js'),'window.AAOTranslations='+JSON.stringify({acts:output,ui:interfaceText,engine:engineText,images,updates})+';\n')
 

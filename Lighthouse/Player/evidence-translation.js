@@ -40,7 +40,7 @@ const showEvidenceTranslation = (() => {
     place()
   }
   grip.onlostpointercapture = () => { drag = null }
-  return page => {
+  return (page,key) => {
     const text = page.type === 'image' && AAOTranslations.images[page.content.split('/').pop()]
     box.hidden = !text
     copy.replaceChildren()
@@ -51,6 +51,7 @@ const showEvidenceTranslation = (() => {
       row.textContent = line.replace(/^>/, '')
       copy.append(row)
     }
+    Bilingual.highlight(copy,key)
     copy.scrollTop = 0
     place()
   }

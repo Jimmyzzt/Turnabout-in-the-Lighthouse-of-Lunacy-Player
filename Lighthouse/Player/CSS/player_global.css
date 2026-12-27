@@ -1169,6 +1169,17 @@ html:lang(zh) #evidence-translation:not([hidden]) {
 	overscroll-behavior: contain;
 	user-select: text;
 }
+.evidence-update {
+	font-weight: 700;
+	color: #502600;
+	background: #ffe3a2;
+	border-radius: 2px;
+}
+#cr-item-check-contents .evidence-update, .translation-copy .evidence-update {
+	color: #ffda80;
+	background: #6a410a66;
+}
+
 .translation-copy div:empty { height: .7em; }
 .translation-copy .handwritten {
 	color: #a7c7ff;
@@ -1206,6 +1217,31 @@ html:lang(zh) #evidence-translation:not([hidden]) {
 {
 	display: block;
 }
+
+#cr-item-check-contents > .text.open {
+	min-height: 100%;
+	overflow-wrap: anywhere;
+	line-height: 1.55;
+}
+.evidence-font {
+	position: sticky;
+	top: 0;
+	display: flex;
+	justify-content: flex-end;
+	background: var(--color-bg-cr-check-contents);
+	padding: 4px;
+	gap: 3px;
+}
+.evidence-font button {
+	background: linear-gradient(#aa7551,#874318);
+	color: white;
+	border: none;
+	border-radius: 4px;
+	font: bold 15px/28px system-ui;
+	min-width: 32px;
+	cursor: pointer;
+}
+.evidence-font button:disabled { opacity: .55; }
 
 #cr-item-check-contents > .image.open {
 	width: 100%;

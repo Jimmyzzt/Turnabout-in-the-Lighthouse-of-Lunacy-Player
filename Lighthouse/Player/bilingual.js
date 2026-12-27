@@ -13,11 +13,33 @@ const Bilingual=(()=>{
    node.textContent=zh?cn:en
  }
  const bound=new WeakMap()
+ const updates=pack.updates[window.trial_information?.id]||{}
+ function highlight(node,k){
+   if(!k.startsWith('evidence.'))return
+   const phrases=updates[k.slice(9)]
+   if(!phrases)return
+   // Match only text already rendered for this version, never insert a future clue.
+   for(const phrase of phrases){
+     const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT)
+     for(let part;part=walker.nextNode();){
+       const start=part.data.indexOf(phrase)
+       if(start<0)continue
+       const match=part.splitText(start)
+       match.splitText(phrase.length)
+       const mark=document.createElement('strong')
+       mark.className='evidence-update'
+       match.replaceWith(mark)
+       mark.append(match)
+       break
+     }
+   }
+ }
  function bind(node,k,en,limit){
    bound.set(node,{k,en,limit})
    node.dataset.bilingual=''
    const value=text(k,en)
    setNodeTextContents(node,limit?value.slice(0,limit):value)
+   if(zh&&!limit)highlight(node,k)
  }
  function choice(node,id,i,en){
    const k='choices.'+id+'.'+i
@@ -77,6 +99,7 @@ const Bilingual=(()=>{
      if(!item)continue
      const value=zh?item.translated||text(item.k,item.en):item.en
      setNodeTextContents(node,item.limit?value.slice(0,item.limit):value)
+     if(zh&&!item.limit)highlight(node,item.k)
    }
    if(typeof translateNode==='function'&&window.lang)translateNode(document.body)
    for(const root of document.querySelectorAll('.desk-bar,#player-parametres'))translateUI(root)
@@ -118,6 +141,6 @@ const Bilingual=(()=>{
  }
  if(library)mount()
  window.addEventListener('pageshow',e=>{if(e.persisted)change(localStorage.getItem(key)==='zh')})
- return {get zh(){return zh},ui,text,bind,choice,variable,mount,strings,speaker}
+ return {get zh(){return zh},ui,text,bind,highlight,choice,variable,mount,strings,speaker}
 })()
 

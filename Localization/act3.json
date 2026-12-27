@@ -15268,7 +15268,7 @@
     "3635": {
       "speaker": "Aurelia",
       "en": "[#fb]This could be easily accomplished\nwith an ice knife.",
-      "zh": "[#fb]用冰刀就能轻松办到。"
+      "zh": "[#fb]用冰做的刀就能轻松办到。"
     },
     "3636": {
       "speaker": "Victoria",
@@ -19018,12 +19018,12 @@
     "4485": {
       "speaker": "Aurelia",
       "en": "One of these events must have\nlogically happened before the\nother.",
-      "zh": "按逻辑，这两件事一定有个先后。"
+      "zh": "按逻辑推断，这两件事中一定有一件先发生。"
     },
     "4486": {
       "speaker": "Aurelia",
       "en": "Was the key placed into my body\nfirst?",
-      "zh": "先发生的是，钥匙被塞进我体内？"
+      "zh": "是钥匙先被塞进了我体内吗？"
     },
     "4487": {
       "speaker": "",
@@ -23807,7 +23807,7 @@
     },
     "3634.0": {
       "en": "Ice Knife",
-      "zh": "冰刀"
+      "zh": "冰做的刀"
     },
     "3634.1": {
       "en": "Acid",

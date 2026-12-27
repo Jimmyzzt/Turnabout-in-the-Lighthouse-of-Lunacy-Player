@@ -86,12 +86,12 @@ function setupEvidenceZoom(page, img)
 	function draw() {
 		const w = page.clientWidth, h = page.clientHeight;
 		const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight) * zoom;
-		const limitX = Math.max(0, (img.naturalWidth * scale - w) / 2);
-		const limitY = Math.max(0, (img.naturalHeight * scale - h) / 2);
+		const limitX = Math.abs(img.naturalWidth * scale - w) / 2;
+		const limitY = Math.abs(img.naturalHeight * scale - h) / 2;
 		x = Math.max(-limitX, Math.min(limitX, x));
 		y = Math.max(-limitY, Math.min(limitY, y));
 		img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + zoom + ')';
-		page.classList.toggle('zoomed', zoom > 1);
+		page.classList.toggle('zoomed', zoom !== 1);
 	}
 	page.resetZoom = function() {
 		zoom = 1;
@@ -106,13 +106,14 @@ function setupEvidenceZoom(page, img)
 		e.preventDefault();
 		const rect = page.getBoundingClientRect();
 		const next = Math.max(0.5, Math.min(8, zoom * Math.pow(1.2, -Math.sign(e.deltaY))));
+		if (Math.abs(next - 1) < 0.001) return page.resetZoom();
 		x += (e.clientX - rect.left - rect.width / 2 - x) * (1 - next / zoom);
 		y += (e.clientY - rect.top - rect.height / 2 - y) * (1 - next / zoom);
 		zoom = next;
 		draw();
 	}, {passive: false});
 	page.onpointerdown = function(e) {
-		if (zoom <= 1 || e.button !== 0 || !e.isPrimary) return;
+		if (zoom === 1 || e.button !== 0 || !e.isPrimary) return;
 		page.setPointerCapture(e.pointerId);
 		drag = {id:e.pointerId, dx:e.clientX - x, dy:e.clientY - y};
 	};
@@ -123,6 +124,32 @@ function setupEvidenceZoom(page, img)
 		draw();
 	};
 	page.onlostpointercapture = function() { drag = null; };
+}
+
+function setupEvidenceText(page, key, content)
+{
+	const controls = document.createElement('div');
+	controls.className = 'evidence-font';
+	controls.innerHTML = '<button type="button">−</button><button type="button">100%</button><button type="button">+</button>';
+	const [minus, reset, plus] = controls.children;
+	const copy = document.createElement('div');
+	page.append(controls, copy);
+	Bilingual.bind(copy, key, content);
+	let size = 100;
+	function resize(value) {
+		size = Math.max(60, Math.min(400, value));
+		copy.style.fontSize = reset.textContent = size + '%';
+		minus.disabled = size === 60;
+		plus.disabled = size === 400;
+	}
+	minus.onclick = () => resize(size - 20);
+	plus.onclick = () => resize(size + 20);
+	reset.onclick = () => resize(100);
+	page.addEventListener('wheel', e => {
+		if (!e.ctrlKey || !e.deltaY) return;
+		e.preventDefault();
+		resize(size - Math.sign(e.deltaY) * 20);
+	}, {passive:false});
 }
 
 function checkCrElement(type, id)
@@ -137,7 +164,7 @@ function checkCrElement(type, id)
 		
 		current_page = page_index;
 		contents.childNodes[page_index].resetZoom?.();
-		showEvidenceTranslation(elt.check_button_data[page_index]);
+		showEvidenceTranslation(elt.check_button_data[page_index], type+'.'+id+'.page'+page_index);
 	}
 	
 	var elt = getRowById(type, id);
@@ -169,7 +196,7 @@ function checkCrElement(type, id)
 					Bilingual.bind(pagination_link,type+'.'+id+'.page'+i,data.content,75);
 					
 					// Contents
-					Bilingual.bind(contents_div,type+'.'+id+'.page'+i,data.content);
+					setupEvidenceText(contents_div,type+'.'+id+'.page'+i,data.content);
 					break;
 				
 				case 'image':
