@@ -65,6 +65,8 @@ function proceed(condition, backwards)
 {
 	// Fullfil given condition
 	player_status['proceed_' + condition + '_met'] = true;
+	if (condition === 'typing' && player_status.proceed_click && !player_status.proceed_timer)
+		saveCheckpoint(player_status.current_frame_id);
 	
 	if(
 		(player_status.proceed_click && !player_status.proceed_click_met) ||
@@ -280,6 +282,7 @@ function readFrame(frame_index)
 	// Update current frame info in status.
 	player_status.current_frame_id = frame_data.id;
 	player_status.current_frame_index = frame_index;
+	startRecoveryTimer();
 	debugRefreshStatus();
 	
 	if(frame_data.hidden)

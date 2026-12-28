@@ -52,7 +52,7 @@ const PortableSaves=(()=>{
       return data
     }catch(e){if(e.name==='NotFoundError')return '{}';throw e}
   }
-  async function write(raw){
+  async function write(raw,previous){
     validate(raw)
     if(!directory)return put('saves',raw)
     async function save(name,text){
@@ -61,11 +61,66 @@ const PortableSaves=(()=>{
       await stream.write(text)
       await stream.close()
     }
-    const previous=await read()
     if(previous!=='{}')await save(filename+'.bak',previous)
     await save(filename,raw)
   }
   function error(e){if(e.name!=='AbortError')alert('Save operation failed. Keep the game open. '+e.message)}
+  // Serialize the entire read/modify/write cycle, including folder switches.
+  let pending=Promise.resolve()
+  function enqueue(task){
+    const result=pending.then(task)
+    pending=result.catch(error)
+    return result
+  }
+  function update(change){
+    return enqueue(async()=>{
+      const previous=await read()
+      const data=JSON.parse(previous)
+      change(data)
+      const raw=JSON.stringify(data)
+      await write(raw,previous)
+      renderSavesList(raw)
+      return raw
+    })
+  }
+  function insert(slots,time,value,checkpoint){
+    if(checkpoint){
+      for(const [key,old] of Object.entries(slots)){
+        if(JSON.parse(old).autosave!==checkpoint)continue
+        if(Number(key)>time)return
+        delete slots[key]
+      }
+    }
+    while(slots[time] && slots[time]!==value)time++
+    slots[time]=value
+  }
+  function store(value,checkpoint){
+    const id=trial_information.id
+    return update(data=>{
+      const slots=data[id]??={}
+      let time=Date.now()
+      while(slots[time])time++
+      insert(slots,time,value,checkpoint)
+    }).then(raw=>{
+      EngineEvents.emit('save:created',{saveData:JSON.parse(value)})
+      if(window.parent!==window)window.parent.postMessage({type:'save_data_changed',data:raw},'*')
+      if(checkpoint&&!directory&&window.showDirectoryPicker&&!localStorage.getItem('aao.folderTip')){
+        localStorage.setItem('aao.folderTip','1')
+        const note=document.createElement('div')
+        note.setAttribute('role','status')
+        note.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:1000;width:min(440px,85vw);padding:12px;background:#392414;color:white;border:1px solid #e8ba84;border-radius:8px;font:15px/1.6 system-ui'
+        note.textContent=Bilingual.zh?'已自动存档到浏览器。清除网站数据会删除存档。建议在「设置 → 游戏存档」中连接存档文件夹。切换前可先导出已有存档。':'Autosaved in this browser. Clearing site data deletes browser saves. Export your saves, then choose a save folder in Settings → Game saves.'
+        const dismiss=document.createElement('button')
+        dismiss.textContent='×'
+        dismiss.style.float='right'
+        dismiss.onclick=()=>note.remove()
+        note.prepend(dismiss)
+        document.body.append(note)
+        setTimeout(()=>note.remove(),15000)
+      }
+      return raw
+    },()=>null)
+  }
   function button(title,fn){
     const b=document.createElement('button')
     b.textContent=title
@@ -76,17 +131,19 @@ const PortableSaves=(()=>{
     button('Use save folder',async()=>{
       const selected=await showDirectoryPicker({mode:'readwrite',id:'aao-saves'})
       await ready
-      const old=directory
-      directory=selected
-      try{await read();await put('folder',directory)}catch(e){directory=old;throw e}
-      notice()
-      refreshSavesList()
+      enqueue(async()=>{
+        const old=directory
+        directory=selected
+        try{await read();await put('folder',directory)}catch(e){directory=old;throw e}
+        notice()
+        refreshSavesList()
+      })
     })
-    button('Browser saves',async()=>{await ready;await put('folder',null);directory=null;notice();refreshSavesList()})
+    button('Browser saves',async()=>{enqueue(async()=>{await ready;await put('folder',null);directory=null;notice();refreshSavesList()})})
   }
   button('Export',async()=>{
     const a=document.createElement('a')
-    a.href=URL.createObjectURL(new Blob([await read()],{type:'application/json'}))
+    a.href=URL.createObjectURL(new Blob([await enqueue(read)],{type:'application/json'}))
     a.download=filename
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -98,21 +155,22 @@ const PortableSaves=(()=>{
     input.onchange=async()=>{
       try{
         const incoming=validate(await input.files[0].text())
-        const data=validate(await read())
-        for(const [id,slots] of Object.entries(incoming)){
-          const target=data[id]??={}
-          for(const [key,value] of Object.entries(slots)){
-            let t=Number(key)
-            if(!Number.isSafeInteger(t))throw Error('Invalid timestamp')
-            while(target[t]&&target[t]!==value)t++
-            target[t]=value
+        update(data=>{
+          for(const [id,slots] of Object.entries(incoming)){
+            const target=data[id]??={}
+            for(const [key,value] of Object.entries(slots)){
+              const t=Number(key)
+              if(!Number.isSafeInteger(t))throw Error('Invalid timestamp')
+              insert(target,t,value,JSON.parse(value).autosave)
+            }
           }
-        }
-        await write(JSON.stringify(data))
-        refreshSavesList()
+        })
       }catch(e){error(e)}
     }
     input.click()
   })
-  return {get(cb){read().then(cb,error)},set(raw,cb){write(raw).then(()=>cb(true),error)}}
+  document.addEventListener('aao-language',()=>{
+    if(typeof refreshSavesList==='function')refreshSavesList()
+  })
+  return {get(cb){enqueue(async()=>cb(await read()))},store,update}
 })()

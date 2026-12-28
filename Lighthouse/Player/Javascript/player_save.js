@@ -22,6 +22,79 @@ var trial_data_base_dates = {};
 
 //EXPORTED FUNCTIONS
 var GameSavesDB=PortableSaves;
+
+// Stable script frame IDs. Only use non-merged, untimed pauses before gameplay.
+const checkpoints = {
+	140367: {
+		191:['Investigation · Train','调查 · 列车'], 486:['Investigation · Coast','调查 · 海岸'],
+		1494:['Investigation · Study','调查 · 书房'], 1778:['Trial · Main Hall','庭审 · 大厅'],
+		2016:['Facts and Logic','事实与逻辑']
+	},
+	143328: {
+		56:['Investigation · Side Room','调查 · 侧室'], 3090:['Trial resumes','庭审继续'],
+		3265:['The Shot and the Hallway','枪声与走廊'], 3870:['Caught Red-Handed','人赃并获'],
+		4316:["Mono Poly’s Addendum","莫诺·波利的补充"], 4865:['Further testimony','补充证言 · 第二轮'],
+		6074:['Investigation · Main Hall','调查 · 大厅']
+	},
+	143685: {
+		125:['Trial resumes','庭审继续'], 545:['The Cave Adventure','通风洞窟大冒险'],
+		964:['The Deadly Fight','生死决斗'], 1581:['Stain Cleaning','清除污渍'],
+		2429:['Unwinnable Gamble','赢不了的赌局'], 4150:['Trial · 4:44 AM','庭审 · 凌晨4时44分'],
+		4226:['Amor Intellectualis','理智之爱']
+	},
+	144345: {
+		387:['Trial resumes','庭审继续'], 912:['Lilian’s testimony','莉莉安的证言'],
+		1379:['Process of Elimination','排除法'], 2388:['The Depths','洞窟深处'],
+		3204:['Last Words','临别赠言'], 4015:['Review the case','案情回顾'], 4370:['Culprit accusation','指认真凶']
+	},
+	145622: {
+		16:['Opening argument','开场陈述'], 191:['Timeline reconstruction','重建时间线'],
+		1271:['None of My Business','关我什么事'], 2309:['The Second Mr. Cova','第二位科瓦先生'],
+		2880:['Confession','招供'], 4182:['The Locked Room','密室']
+	}
+};
+
+function saveCheckpoint(id) {
+	if (id !== 'recovery' && !checkpoints[trial_information.id]?.[id]) return;
+	try {
+		const save = getSaveData();
+		save.autosave = id;
+		GameSavesDB.store(JSON.stringify(save), id);
+	} catch (error) {
+		console.error('Autosave failed', error);
+	}
+}
+
+// Start the clock with actual play, not while assets load or the Start screen is open.
+let recoveryTimer;
+function startRecoveryTimer() {
+	if (recoveryTimer) return;
+	function tick() {
+		const s = player_status;
+		if (!s.current_frame_index) {
+			recoveryTimer = null;
+			return;
+		}
+		if (s.last_frame_merged || (s.proceed_timer && !s.proceed_timer_met) ||
+			(s.proceed_typing && !s.proceed_typing_met)) {
+			recoveryTimer = setTimeout(tick, 500);
+			return;
+		}
+		recoveryTimer = setTimeout(tick, 60000);
+		saveCheckpoint('recovery');
+	}
+	recoveryTimer = setTimeout(tick, 60000);
+}
+
+function labelCheckpoint(link, entry) {
+	const id = JSON.parse(entry.saveString).autosave;
+	const eventName = id === 'recovery' ? ['Progress recovery · 1 min','进度恢复 · 每分钟'] : checkpoints[entry.partId]?.[id];
+	if (!eventName) return;
+	const tag = document.createElement('strong');
+	tag.style.cssText = 'display:block;font-size:0.92em;line-height:1.4;padding-top:5px';
+	tag.textContent = Bilingual.zh ? '自动存档 · ' + eventName[1] : 'Autosave · ' + eventName[0];
+	link.prepend(tag);
+}
 function getSaveData()
 {
 	trial_data_diffs[trial_information.id] = getDiff(initial_trial_data, trial_data);
@@ -85,6 +158,7 @@ function loadSaveData(save)
 		top_screen.state = save.top_screen_state;
 	}
 	player_status = save.player_status;
+	startRecoveryTimer();
 	top_screen.setVariableEnvironment(player_status.game_env);
 	stopNonMusicSounds();
 	// Cancel any in-flight typing chain so stale blips stop immediately.
@@ -185,16 +259,20 @@ function loadSaveString(save_string)
 
 function refreshSavesList()
 {
+	GameSavesDB.get(renderSavesList);
+}
+
+function renderSavesList(raw)
+{
 	var container = document.getElementById('player_saves');
 	var btnContainer = document.getElementById('player_saves_buttons');
 
+	const previousScroll = container.scrollTop;
 	emptyNode(container);
+	var game_saves = raw ? JSON.parse(raw) : null;
 
-	GameSavesDB.get(function(raw) {
-		var game_saves = raw ? JSON.parse(raw) : null;
-
-		// --- Save + Load buttons outside the scroll area (always visible) ---
-		if (btnContainer) { emptyNode(btnContainer); }
+	// Leave the permanent controls alone during background writes.
+	if (!btnContainer || !btnContainer.firstElementChild) {
 		var btnRow = document.createElement('div');
 		btnRow.style.cssText = 'display:flex;gap:4px;margin-bottom:4px;';
 
@@ -217,29 +295,7 @@ function refreshSavesList()
 			}
 			else
 			{
-				GameSavesDB.get(function(raw2) {
-					var gs = raw2 ? JSON.parse(raw2) : null;
-					if(!gs)
-					{
-						
-						gs = {};
-					}
-					if(!gs[trial_information.id])
-					{
-						gs[trial_information.id] = {};
-					}
-					var saveStr = getSaveString();
-					gs[trial_information.id][(new Date()).getTime()] = saveStr;
-					var finalSaveData = JSON.stringify(gs);
-					GameSavesDB.set(finalSaveData, function() {
-						EngineEvents.emit('save:created', { saveData: JSON.parse(saveStr) });
-						// Immediately back up to launcher (bypasses localStorage flush race on Android)
-						if (window.parent && window.parent !== window) {
-							window.parent.postMessage({ type: 'save_data_changed', data: finalSaveData }, '*');
-						}
-						refreshSavesList();
-					});
-				});
+				GameSavesDB.store(getSaveString());
 			}
 		}, false);
 		btnRow.appendChild(save_button);
@@ -289,7 +345,9 @@ function refreshSavesList()
 		btnRow.appendChild(load_button);
 
 		(btnContainer || container).appendChild(btnRow);
+	}
 
+	{
 		// --- Unified save list: merge all parts, sort by date, show headers on part change ---
 		var allSaves = [];
 		var partTitles = {};
@@ -338,19 +396,11 @@ function refreshSavesList()
 				if (entry.isCurrent) {
 					var del = document.createElement('button');
 					registerEventHandler(del, 'click', function() {
-						GameSavesDB.get(function(rawDel) {
-							var currentSaves = rawDel ? JSON.parse(rawDel) : {};
-							if (!currentSaves[entry.partId]) return;
-							delete currentSaves[entry.partId][String(entry.date)];
-							if (Object.keys(currentSaves[entry.partId]).length === 0) delete currentSaves[entry.partId];
-							var finalSaveData = JSON.stringify(currentSaves);
-							GameSavesDB.set(finalSaveData, function() {
-								// Immediately back up to launcher (bypasses localStorage flush race on Android)
-								if (window.parent && window.parent !== window) {
-									window.parent.postMessage({ type: 'save_data_changed', data: finalSaveData }, '*');
-								}
-								refreshSavesList();
-							});
+						GameSavesDB.update(function(saves) {
+							const slots = saves[entry.partId];
+							if (!slots) return;
+							delete slots[entry.date];
+							if (!Object.keys(slots).length) delete saves[entry.partId];
 						});
 					}, false);
 					setNodeTextContents(del, '×');
@@ -373,12 +423,14 @@ function refreshSavesList()
 					event.preventDefault();
 				}, false);
 				setNodeTextContents(save_link, (new Date(entry.date)).toLocaleString());
+				labelCheckpoint(save_link, entry);
 				container.appendChild(save_link);
 			})(allSaves[ai]);
 		}
 
 		translateNode(container);
-	});
+	}
+	container.scrollTop = previousScroll;
 }
 
 // Auto-save via postMessage from the launcher (triggered when quitting)
@@ -389,27 +441,8 @@ window.addEventListener('message', function(event) {
 			&& !(player_status.proceed_timer && !player_status.proceed_timer_met)
 			&& !(player_status.proceed_typing && !player_status.proceed_typing_met))
 		{
-			GameSavesDB.get(function(raw) {
-				try {
-					var game_saves = raw ? (JSON.parse(raw) || {}) : {};
-					if (!game_saves[trial_information.id]) {
-						game_saves[trial_information.id] = {};
-					}
-					var saveStr = getSaveString();
-					game_saves[trial_information.id][(new Date()).getTime()] = saveStr;
-					var finalSaveData = JSON.stringify(game_saves);
-					GameSavesDB.set(finalSaveData, function(success) {
-						if (success) {
-							EngineEvents.emit('save:created', { saveData: JSON.parse(saveStr) });
-							console.log('[SAVE] Auto-saved on quit');
-						}
-						// Hand save data directly to the launcher (bypasses localStorage flush race on Android)
-						window.parent.postMessage({ type: 'auto_save_complete', data: success ? finalSaveData : null }, '*');
-					});
-				} catch (e) {
-					console.warn('[SAVE] Auto-save error:', e.message);
-					window.parent.postMessage({ type: 'auto_save_complete', data: null }, '*');
-				}
+			GameSavesDB.store(getSaveString()).then(function(raw) {
+				window.parent.postMessage({ type: 'auto_save_complete', data: raw }, '*');
 			});
 		} else {
 			// Not in a saveable state — unblock the launcher
