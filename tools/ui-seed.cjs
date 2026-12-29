@@ -14,5 +14,5 @@ module.exports={
  'Layout':'布局','Stack':'堆叠','Tabs':'标签页','Plugins':'插件','No plugins loaded.':'未加载插件。','Load Plugin':'加载插件','Attach Code...':'添加代码…','Hide':'隐藏',
  'Start':'开始','Loading sounds:':'正在加载音频…','Loading images:':'正在加载图像…','The End':'完','Press':'追问','Present':'出示','Examine':'调查','Move':'移动','Talk':'交谈','Back':'返回','Profiles':'人物资料','Evidence':'证物','Select':'选择','Check':'查看','Mute':'静音','Instant text typing':'立即显示全文','Night mode':'夜间模式','Pixelated':'像素模式','Text speed':'文字速度','Blip volume':'打字音量','Expand descriptions':'展开描述','Hide header':'隐藏标题','Fullscreen':'全屏','Game saves':'游戏存档','New save':'新建存档','Load latest':'读取最新存档','Page width':'页面宽度','Screen scale':'画面缩放','Evidence width':'证物栏宽度','Settings width':'设置栏宽度','Narrow mode':'窄屏模式','Panel arrangement':'面板排列','Tab position':'标签位置','Proceed':'继续','Press / Present':'追问 / 出示','Statement navigation':'切换证言','Option navigation':'切换选项','Judge':'法官',
  'You cannot save the game before starting it.':'请先开始游戏。','You cannot save during a timed frame. Please wait.':'自动演出期间无法存档，请稍候。','You cannot save while the text is typing. Please wait.':'请等文字显示完毕后再存档。',
- 'English fallback for untranslated text.':'简体中文由 GPT 6.3 Astra 翻译，待人工校对。','Switch language':'切换语言'
+ 'English fallback for untranslated text.':'简体中文由 GPT 6.3 Astra 翻译，已完成人工校对。','Switch language':'切换语言'
 }

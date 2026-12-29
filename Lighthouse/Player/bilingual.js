@@ -6,7 +6,10 @@ const Bilingual=(()=>{
  const ui=en=>zh&&Object.hasOwn(pack.ui,en)?pack.ui[en]:en
  const text=(k,en)=>zh&&strings[k]||en
  const variable=(k,v)=>text('variables.'+k+'.'+v,v)
+ // Act I omits the anonymous name on a few frames, including two transition cues.
+ const anonymousDoctor = new Set([1521,1535,1555,1557,1559,1578,1580,1581,1583,1585,1591])
  function speaker(node,frame,en){
+   if(en && Number(trial_information.id)===140367 && frame.speaker_id===3 && anonymousDoctor.has(frame.id))en='???'
    const k=frame.speaker_use_name?'speakers.'+frame.id:'profiles.'+frame.speaker_id+'.short_name'
    const cn=!en||/^[?？]+$/.test(en)?en:strings[k]||(en==='Judge'?pack.engine.profile_judge:null)||en
    node._pair=[en,cn]

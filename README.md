@@ -10,7 +10,7 @@ Open **Author Hints** in the Story bar for Blackrune’s bilingual walkthrough. 
 
 Extract the entire ZIP, then open **Lighthouse/Play.html** in Chrome or Edge. Keep the Player folder beside Play.html. Press **T** to switch languages. Use **Settings → Game saves** to export your progress or choose a save folder.
 
-GPT 6.3 Astra completed the Simplified Chinese translation. Human proofreading is planned. The translation is built into this player. The [translation sources](Localization/) are available for review. Once you’ve finished all five acts, read the [translator’s afterword](Localization/翻译后记.md) (in Chinese) for reflections on the story and its translation. Both contain major spoilers.
+GPT 6.3 Astra completed the Simplified Chinese translation. All five acts have been proofread by a human. The translation is built into this player. The [translation sources](Localization/) are available for review. Once you’ve finished all five acts, read the [translator’s afterword](Localization/翻译后记.md) (in Chinese) for reflections on the story and its translation. Both contain major spoilers.
 
 ## Credits
 
