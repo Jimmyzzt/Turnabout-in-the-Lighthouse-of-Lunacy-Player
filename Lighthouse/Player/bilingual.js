@@ -94,6 +94,7 @@ const Bilingual=(()=>{
    picker.title=ui('Switch language')+' (T)'
    if(library){
      translateUI(document.querySelector('main'))
+     document.dispatchEvent(new Event('aao-language'))
      document.querySelector('#language-note').textContent=zh?ui('English fallback for untranslated text.'):''
      return
    }

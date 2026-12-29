@@ -1,9 +1,12 @@
 # Publishing an offline release
 
-To include an incremental ZIP, fetch release tags with `git fetch --tags` and run e.g. `python tools/release.py v1.4.0 --from-tag v1.3.0`. The update extracts beside Play.html. The script checks the resulting file hashes and refuses overlays requiring deletions.
+Commit the player, regenerated translations and bilingual notes in releases/vX.Y.Z.md to main. Push main first. Then push a new version tag at the same commit, for example:
 
-Use Python 3.11+, Git, Node.js and GitHub CLI signed in with release access. From the repository root, create a bilingual notes file such as `releases/v1.3.0.md`. Run `node tools/localize.cjs` after editing translations. Review and test the player, then commit and push the changes and notes to main.
+    git tag v1.5.1
+    git push origin v1.5.1
 
-Run `python tools/release.py v1.3.0` with the new version. This publishes immediately after the draft passes verification. Only the committed Lighthouse directory is packaged. The script checks the remote commit, rebuilds translations, tests the ZIP, compares the uploaded SHA-256 digest and checks the latest release. Temporary files are cleaned up automatically.
+GitHub Actions runs tools/release.py. It checks main and generated files, tests the full ZIP and verifies the cumulative overlay against every supported version tag. Only changed and new player files are included in Lighthouse-update.zip. If old files must be deleted, raise the minimum tag in the workflow and update the README and release notes. The script omits empty overlays.
 
-If an upload fails, inspect the draft on GitHub before retrying. Do not reuse a published tag. To roll back the download link, mark the previous release as latest.
+Each download uses one GitHub release asset. Gameplay is offline. The full ZIP is about 470 MB. No hosting or runtime calls are required. If packaging or upload fails, the previous release remains available. Check Actions and any unpublished draft before retrying. To roll back, mark the previous release as latest.
+
+For manual fallback before pushing a tag, fetch all tags, sign in with gh and run python tools/release.py vX.Y.Z --from-tag v1.3.0 with Python 3.11+, Git and Node.js. Do not trigger both paths for the same version.

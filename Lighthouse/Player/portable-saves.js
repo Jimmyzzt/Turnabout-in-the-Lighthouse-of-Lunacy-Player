@@ -6,7 +6,8 @@ const PortableSaves=(()=>{
   const status=document.createElement('small')
   status.style.width='100%'
   controls.append(status)
-  document.querySelector('#player_saves_buttons').before(controls)
+  const host=document.querySelector('#player_saves_buttons')
+  host?.before(controls)
   function request(req){
     return new Promise((ok,fail)=>{
       req.onsuccess=()=>ok(req.result)
@@ -120,6 +121,11 @@ const PortableSaves=(()=>{
       }
       return raw
     },()=>null)
+  }
+  if(!host)return {read}
+  if(window.endingReplay){
+    host.closest('details').style.display='none'
+    return {read,get(){},store:async()=>null}
   }
   function button(title,fn){
     const b=document.createElement('button')

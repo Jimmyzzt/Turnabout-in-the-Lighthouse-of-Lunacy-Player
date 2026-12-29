@@ -1,0 +1,25 @@
+name: Publish offline player
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+concurrency: lighthouse-release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify, package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release.py "$GITHUB_REF_NAME" --from-tag v1.3.0

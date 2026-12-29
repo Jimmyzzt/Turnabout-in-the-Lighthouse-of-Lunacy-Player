@@ -5,6 +5,18 @@ function setupHintViewer(library) {
   }
   const id = trial_information.id
   const label = (en,zh) => Bilingual.zh ? zh : en
+  if(window.endingReplay){
+    library.hidden=true
+    library.style.display='none'
+    const exit=document.createElement('button')
+    exit.className='desk-link'
+    exit.dataset.localeContent='replay'
+    const update=()=>exit.textContent=label('Exit replay','退出回放')
+    update()
+    document.addEventListener('aao-language',update)
+    exit.onclick=endingReplay.exit
+    return exit
+  }
   library.onclick = event => {
     event.preventDefault()
     if (confirm(label('Save your game before leaving. Unsaved progress will be lost. Return to the library?',

@@ -24,24 +24,35 @@ def build_update(base, tag, sha, package):
         lines = output("git", "ls-tree", "-r", ref + ":Lighthouse").splitlines()
         return {line.split("\t", 1)[1]: line.split()[2] for line in lines}
 
-    old, new = tree("refs/tags/" + base), tree(sha)
-    if old.keys() - new.keys():
-        raise SystemExit("An overlay cannot remove files. Publish without --from-tag.")
-    changed = [name for name in new if old.get(name) != new[name]]
+    def version(tag):
+        return tuple(map(int, tag[1:].split(".")))
+
+    tags = output("git", "tag", "--list", "v*").splitlines()
+    supported = [t for t in tags if re.fullmatch(r"v\d+\.\d+\.\d+", t)
+                 and version(base) <= version(t) < version(tag)]
+    if base not in supported:
+        raise SystemExit("Fetch release tags and check the minimum version.")
+    sources = {t: tree("refs/tags/" + t) for t in supported}
+    new = tree(sha)
+    for t, old in sources.items():
+        if old.keys() - new.keys():
+            raise SystemExit(f"Cannot remove files from {t} by overlay. Raise the minimum version.")
+    # Include files reverted since the oldest supported build, too.
+    changed = [name for name in new if any(old.get(name) != new[name] for old in sources.values())]
     if not changed:
-        raise SystemExit("No player changes to package")
-    patch = package.with_name(f"Lighthouse-update-{base}-to-{tag}.zip")
+        return None
+    patch = package.with_name("Lighthouse-update.zip")
     with zipfile.ZipFile(package) as full, zipfile.ZipFile(patch, "w", zipfile.ZIP_DEFLATED) as update:
         for name in changed:
             update.writestr(name, full.read("Lighthouse/" + name))
     with zipfile.ZipFile(patch) as update:
-        for name in update.namelist():
-            old[name] = subprocess.check_output(
-                ["git", "hash-object", "--stdin"], input=update.read(name), encoding=None
-            ).decode().strip()
-    if old != new:
-        raise SystemExit("Patched file hashes differ from the target commit")
-    print("Verified overlay:", changed, flush=True)
+        applied = {name: subprocess.check_output(
+            ["git", "hash-object", "--stdin"], input=update.read(name)
+        ).decode().strip() for name in update.namelist()}
+    for t, old in sources.items():
+        if old | applied != new:
+            raise SystemExit(f"Patched file hashes differ for {t}")
+    print("Verified overlay:", sorted(sources), changed, flush=True)
     return patch
 
 
@@ -49,7 +60,7 @@ def main():
     os.chdir(Path(__file__).resolve().parents[1])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tag", help="e.g. v1.2.0")
-    parser.add_argument("--from-tag", help="Also build an overlay from this local release tag")
+    parser.add_argument("--from-tag", help="Also build an overlay from this release tag and later versions")
     parser.add_argument("--notes", type=Path, help="UTF-8 Markdown release notes")
     args = parser.parse_args()
     tag = args.tag
@@ -85,7 +96,9 @@ def main():
                 raise SystemExit("Expected all five acts")
         packages = [package]
         if args.from_tag:
-            packages.append(build_update(args.from_tag, tag, sha, package))
+            overlay = build_update(args.from_tag, tag, sha, package)
+            if overlay:
+                packages.append(overlay)
         digests = {}
         for asset in packages:
             with asset.open("rb") as stream:

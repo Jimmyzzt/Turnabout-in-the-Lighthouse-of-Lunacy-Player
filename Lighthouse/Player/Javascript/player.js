@@ -207,7 +207,8 @@ function player_init()
 			else
 			{
 				// If no save data given in URL, start from frame 1.
-				startWithInheritance(button_start);
+				if (window.endingReplay) endingReplay.start();
+                else startWithInheritance(button_start);
 			}
 		},false);
 
@@ -219,7 +220,8 @@ function player_init()
 
 		// If save_data is in the URL (from Continue button), auto-click Start
 		// once all loading bars complete so the save loads without user interaction.
-		if('save_data' in _GET)
+		if (window.endingReplay) button_start.click();
+        else if('save_data' in _GET)
 		{
 			var barsExpected = 0;
 			var barsDone = 0;
@@ -247,7 +249,12 @@ function player_init()
 var wait_timer = null;
 function readFrame(frame_index)
 {
-	// Reset content class (preserve layout-stack for scroll in stack mode)
+	if (window.endingReplay) {
+        if (frame_index >= endingReplay.stop || !frame_index) return endingReplay.exit();
+        // Non-romance routes share the hug, then diverge at the score check.
+        if (frame_index === 5214) frame_index = endingReplay.branch;
+    }
+    // Reset content class (preserve layout-stack for scroll in stack mode)
 	var _content = document.getElementById('content');
 	var _keepStack = _content.classList.contains('layout-stack');
 	setClass(_content, '');
@@ -282,7 +289,7 @@ function readFrame(frame_index)
 	// Update current frame info in status.
 	player_status.current_frame_id = frame_data.id;
 	player_status.current_frame_index = frame_index;
-	startRecoveryTimer();
+	if (!window.endingReplay) startRecoveryTimer();
 	debugRefreshStatus();
 	
 	if(frame_data.hidden)
@@ -375,9 +382,13 @@ function readFrame(frame_index)
 				runFrameActionAfter(trial_data.frames[player_status.latest_action_frame_index], player_status.computed_parameters); // Run latest action
 				player_status.latest_action_frame_index = 0; // Action has been run : clean the variable
 				player_status.computed_parameters = null;
-                // The last screen before the scripted end is a resumable save point.
+                // All Act Omicron routes meet on the title card before CREDITS.
+                // Save here so the optional epilogues remain replayable.
                 const end = trial_data.frames[player_status.next_frame_index];
-                if (end?.action_name === 'GameOver' && end.action_parameters.global.action !== 'val=2') {
+                const completed = trial_information.id == 145622
+                    ? frame_data.id === 5531
+                    : end?.action_name === 'GameOver' && end.action_parameters.global.action === 'val=1';
+                if (completed) {
                     const snapshot = getSaveData();
                     snapshot.autosave = 'clear';
                     const value = JSON.stringify(snapshot);
