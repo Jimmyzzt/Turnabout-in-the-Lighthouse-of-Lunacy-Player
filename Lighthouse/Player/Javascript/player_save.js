@@ -88,7 +88,7 @@ function startRecoveryTimer() {
 
 function labelCheckpoint(link, entry) {
 	const id = JSON.parse(entry.saveString).autosave;
-	const eventName = id === 'recovery' ? ['Progress recovery · 1 min','进度恢复 · 每分钟'] : checkpoints[entry.partId]?.[id];
+	const eventName = id === 'clear' ? ['Act completed','通关存档'] : id === 'recovery' ? ['Progress recovery · 1 min','进度恢复 · 每分钟'] : checkpoints[entry.partId]?.[id];
 	if (!eventName) return;
 	const tag = document.createElement('strong');
 	tag.style.cssText = 'display:block;font-size:0.92em;line-height:1.4;padding-top:5px';

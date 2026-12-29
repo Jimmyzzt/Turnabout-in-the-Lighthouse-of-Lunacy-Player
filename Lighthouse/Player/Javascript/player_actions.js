@@ -238,13 +238,13 @@ function tryGoToNextPart()
 		return false;
 	}
 
-	// Prepare minimal save data for the part jump (no data transfer)
+	// Keep choices when the engine falls back to sequential navigation.
 	var saveData = getSaveData();
 	saveData.trial_id = target_part;
 	saveData.current_music_id = MUSIC_STOP;
 	saveData.top_screen_state = null;
 	saveData.player_status = new Object({
-		game_env: new VariableEnvironment(global_env),
+		game_env: player_status.game_env,
 		health: 120,
 		flash_health: 0,
 		game_over_target: 0

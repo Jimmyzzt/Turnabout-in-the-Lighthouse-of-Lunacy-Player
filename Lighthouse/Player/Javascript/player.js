@@ -207,7 +207,7 @@ function player_init()
 			else
 			{
 				// If no save data given in URL, start from frame 1.
-				readFrame(1);
+				startWithInheritance(button_start);
 			}
 		},false);
 
@@ -375,7 +375,20 @@ function readFrame(frame_index)
 				runFrameActionAfter(trial_data.frames[player_status.latest_action_frame_index], player_status.computed_parameters); // Run latest action
 				player_status.latest_action_frame_index = 0; // Action has been run : clean the variable
 				player_status.computed_parameters = null;
-				proceed('typing');
+                // The last screen before the scripted end is a resumable save point.
+                const end = trial_data.frames[player_status.next_frame_index];
+                if (end?.action_name === 'GameOver' && end.action_parameters.global.action !== 'val=2') {
+                    const snapshot = getSaveData();
+                    snapshot.autosave = 'clear';
+                    const value = JSON.stringify(snapshot);
+                    async function saveCompletion() {
+                        while (!await PortableSaves.store(value, 'clear')) {
+                            if (!confirm(Bilingual.zh ? '重试保存通关进度？取消将跳过存档。' : 'Retry completion save? Cancel to skip saving.')) break;
+                        }
+                        if (player_status === snapshot.player_status && player_status.current_frame_id === frame_data.id) proceed('typing');
+                    }
+                    saveCompletion();
+                } else proceed('typing');
 			};
 		}
 		

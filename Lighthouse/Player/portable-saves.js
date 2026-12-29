@@ -172,5 +172,58 @@ const PortableSaves=(()=>{
   document.addEventListener('aao-language',()=>{
     if(typeof refreshSavesList==='function')refreshSavesList()
   })
-  return {get(cb){enqueue(async()=>cb(await read()))},store,update}
+  return {read,get(cb){enqueue(async()=>cb(await read()))},store,update}
 })()
+
+// Only fresh starts use this path. Loading a save or following a part jump
+// already supplies a complete environment and must not consult newer clears.
+async function startWithInheritance(start){
+  const list=trial_information.sequence.list
+  const previous=list[list.findIndex(p=>p.id==trial_information.id)-1]
+  if(!previous)return readFrame(1)
+  if(start.dataset.pending)return
+  start.dataset.pending='1'
+  try{
+    const zh=Bilingual.zh
+    const slots=JSON.parse(await PortableSaves.read())[previous.id]||{}
+    const saves=Object.keys(slots).sort((a,b)=>b-a).map(time=>({time,save:JSON.parse(slots[time])}))
+    let source=saves.find(s=>s.save.autosave==='clear')
+    if(!source){
+      const dialog=document.createElement('dialog')
+      dialog.style.cssText='max-width:min(420px,85vw);padding:22px;border:1px solid #91471e;border-radius:10px;color:#39271e;background:white;font:16px/1.6 system-ui'
+      const title=document.createElement('strong')
+      title.textContent=zh?'未找到上一幕的通关存档':'No completion save for the previous act'
+      const info=document.createElement('p')
+      info.textContent=saves.length?(zh?'选择上一幕的存档，继承该时点的选择和关系积分。':'Choose a previous-act save to inherit its choices and relationship points.'):(zh?'上一幕没有可选存档。可先在设置中连接存档文件夹或导入存档。':'No previous-act saves available. Connect a folder or import saves in Settings.')
+      dialog.append(title,info)
+      const select=document.createElement('select')
+      select.style.cssText='width:100%;margin-bottom:14px;font:inherit'
+      saves.forEach(({time,save},i)=>select.add(new Option(new Date(+time).toLocaleString()+(save.autosave?(zh?' · 自动':' · Auto'):''),i)))
+      const action=(label,value)=>{
+        const b=document.createElement('button')
+        b.textContent=label
+        b.style.cssText='background:#89451e;color:white;border:0;border-radius:5px;padding:7px 12px;margin:4px;cursor:pointer;font:inherit'
+        b.onclick=()=>dialog.close(value)
+        dialog.append(b)
+      }
+      if(saves.length){
+        dialog.append(select)
+        action(zh?'继承存档':'Inherit','inherit')
+      }
+      action(zh?'不继承，直接开始':'Start fresh','fresh')
+      action(zh?'取消':'Cancel','cancel')
+      document.body.append(dialog)
+      dialog.showModal()
+      await new Promise(resolve=>dialog.onclose=resolve)
+      dialog.remove()
+      if(dialog.returnValue==='inherit')source=saves[select.selectedIndex]
+      else if(dialog.returnValue!=='fresh')return
+    }
+    if(source){
+      const env=source.save.player_status.game_env
+      for(const [name,value] of Object.entries(env))player_status.game_env.set(name,value)
+    }
+    readFrame(1)
+  }catch(e){alert(e.message)}
+  finally{delete start.dataset.pending}
+}
